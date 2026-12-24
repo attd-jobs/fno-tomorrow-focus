@@ -774,6 +774,10 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 }
 </style>
 
+<style>
+#status{font-weight:700}
+.upload .state{display:block;min-height:20px;line-height:1.45}
+</style>
 </head><body>
 <div class="desk-shell">
 <aside class="desk-sidebar" aria-label="Main workspace navigation">
@@ -1093,7 +1097,36 @@ function renderNews(rows){let body=$("newsRows");body.innerHTML="";if(!rows.leng
 function renderResults(rows){let body=$("resultsRows");body.innerHTML="";if(!rows.length){body.innerHTML='<tr><td colspan="6">No verified F&amp;O result matches extracted. Check source accessibility or format.</td></tr>';return}rows.forEach(x=>{let tr=document.createElement("tr");[x.symbol,x.company,x.result_date,x.event||"Earnings result",x.match_status].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});let td=document.createElement("td"),u=safeLink(x.source_url);if(u){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Calendar source";td.append(a)}else td.textContent="—";tr.append(td);body.append(tr)})}
 async function fetchSource(kind){let input=$(kind+"Url"),status=$(kind+"Status"),button=$(kind==="news"?"fetchNews":"fetchResults"),url=input.value.trim();if(!url){status.textContent="Please paste a source URL first.";return}let valid=safeLink(url);if(!valid){status.textContent="Enter a valid http/https URL.";return}button.disabled=true;status.textContent="Sending URL to online source service…";try{let res=await fetch(`/api/discover/${kind}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:valid})});let result=await res.json();if(!res.ok)throw new Error(result.detail||"Source could not be processed");if(kind==="news")renderNews(result.matches||[]);else renderResults(result.matches||[]);status.textContent=result.message||`Source checked. ${(result.matches||[]).length} F&O matches.`}catch(e){status.textContent=`Automatic retrieval unavailable: ${e.message}. The deployed backend needs a compatible source adapter; no dates or matches have been invented.`}finally{button.disabled=false}}
 $("fetchNews").onclick=()=>fetchSource("news");$("fetchResults").onclick=()=>fetchSource("results");
-async function loadFile(file,kind){let rows=parseCSV(await file.text()),heads=rows.shift().map(x=>x.trim()),arr=rows.map(r=>Object.fromEntries(heads.map((h,i)=>[h,r[i]??""]))),map=new Map(arr.map(x=>[x.Symbol,x]));data=data.map(x=>({...x,...(map.get(x.Symbol)||{})}));$(kind+"State").textContent=`✓ Loaded ${file.name} (${arr.length} rows)`;render()}
+const uploadedSources={r2g:new Map(),tc:new Map(),ai:new Map()};
+async function loadFile(file,kind){
+ try{
+  const rows=parseCSV(await file.text());
+  if(!rows||rows.length<2)throw new Error("CSV has no data rows.");
+  const heads=rows.shift().map(x=>String(x||"").trim().replace(/^\\uFEFF/,""));
+  const symHead=heads.find(h=>["symbol","symbol name","underlying","underlying symbol","ticker"].includes(h.toLowerCase()));
+  if(!symHead)throw new Error("Could not find a Symbol column. Please upload the Pine Screener CSV export.");
+  const parsed=rows.map(r=>{
+    const obj=Object.fromEntries(heads.map((h,i)=>[h,r[i]??""]));
+    const symbol=String(obj[symHead]||"").trim().toUpperCase();
+    return {symbol,obj};
+  }).filter(x=>x.symbol);
+  if(!parsed.length)throw new Error("No valid stock symbols found in this CSV.");
+  uploadedSources[kind]=new Map(parsed.map(x=>[x.symbol,x.obj]));
+  const merged=new Map();
+  for(const source of ["r2g","tc","ai"]){
+    for(const [symbol,obj] of uploadedSources[source]){
+      merged.set(symbol,{...(merged.get(symbol)||{}),...obj,Symbol:symbol});
+    }
+  }
+  data=[...merged.values()];
+  $(kind+"State").textContent=`✓ Loaded ${file.name} · ${parsed.length} symbols`;
+  $("status").textContent=`${data.length} unique F&O symbols merged from uploaded screeners.`;
+  render();
+ }catch(err){
+  $(kind+"State").textContent=`Upload error: ${err.message}`;
+  $("status").textContent=`${kind.toUpperCase()} upload failed: ${err.message}`;
+ }
+}
 ["r2g","tc","ai"].forEach(k=>$(k+"File").onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0],k)});
 function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 function download(name,content){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8;"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
