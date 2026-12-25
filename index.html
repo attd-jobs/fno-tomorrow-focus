@@ -841,6 +841,14 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 <section class="panel" id="central-workspace"><div class="controls" style="justify-content:space-between"><h2 id="workspaceHeading">🔎 Central workspace — all 0 F&O stocks</h2><span id="count" class="muted">Loading scanner data…</span></div>
 <div class="controls no-print" style="margin-bottom:9px"><input id="search" placeholder="Search symbol / company"><select id="filter"><option value="all">All stocks</option><option value="news">News matches</option><option value="results">Results matches</option><option value="newsresults">News + Results matches</option><option value="pmgainers">Pre-Market Gainers</option><option value="pmloosers">Pre-Market Losers</option><option value="bullshort">Top 10 Bullish shortlist</option><option value="bearshort">Top 10 Bearish shortlist</option><option value="bullish">AI bullish</option><option value="bearish">AI bearish</option><option value="skip">AI skip</option><option value="LTC">LTC</option><option value="MTC">MTC</option><option value="TC">TC</option><option value="S9">S9</option><option value="RARE S9">Rare S9</option><option value="BRAHMOS">Brahmos</option><option value="S7">S7 any</option><option value="oiBull">OI bullish</option><option value="oiBear">OI bearish</option><option value="oiChanged">OI changed</option><option value="overlap">3-source overlap</option></select></div>
 <div class="actions no-print" style="margin:8px 0"><button class="primary" id="exportFilteredExcel">Export Filtered Excel</button><button class="primary" id="exportFilteredPdf">Export Filtered PDF</button><button class="good" id="showBullShort">Generate Top 10 Bullish</button><button class="danger" id="showBearShort">Generate Top 10 Bearish</button><button id="showNewsResults">Show News / Results Matches</button><button id="showAllStocks">Show All 0 Stocks</button></div>
+<div class="tv-watchlist no-print" style="margin:12px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+  <div><strong>TradingView watchlist · filtered symbols</strong><div class="hint" id="tvWatchlistCount">0 symbols · comma-separated · NSE format</div></div>
+  <button type="button" id="copyTvWatchlist" class="primary">Copy TradingView List</button>
+ </div>
+ <textarea id="tvWatchlistSymbols" readonly rows="2" aria-label="Comma-separated TradingView watchlist symbols" style="width:100%;min-height:58px;resize:vertical;font:13px/1.5 ui-monospace,monospace" placeholder="Filtered symbols will appear here, e.g. NSE:RELIANCE, NSE:TCS"></textarea>
+ <div class="hint" style="margin-top:6px">Updates with the selected filter, search and table order. Copy and paste the list into TradingView's watchlist import.</div>
+</div>
 <div class="tablewrap"><table><thead><tr><th data-sort="rank" title="Click to sort">Rank ↕</th><th data-sort="symbol" title="Click to sort">Symbol ↕</th><th data-sort="r2g" title="Click to sort">R2G score / S7 setups ↕</th><th data-sort="ai" title="Click to sort">AI Daily ↕</th><th data-sort="tc" title="Click to sort">TC-MC Daily ↕</th><th data-sort="news" title="Click to sort">News ↕</th><th data-sort="results" title="Click to sort">Results ↕</th><th data-sort="premarket" title="Click to sort">Pre-Market ↕</th><th data-sort="oi" title="Click to sort">OI ↕</th><th data-sort="overlap" title="Click to sort">Technical overlap ↕</th><th data-sort="direction" title="Click to sort">Direction ↕</th><th data-sort="score" title="Click to sort">Combined score ↕</th></tr></thead><tbody id="confluenceRows"></tbody></table></div></section>
 <section class="panel" id="manual-context"><h2>🗒️ Manual news / premarket context for tomorrow</h2><div class="two"><div><b>News & corporate announcements</b><textarea id="news" placeholder="Symbol — headline — source — timestamp — expected impact"></textarea></div><div><b>Results stocks / announced dates</b><textarea id="resultNotes" placeholder="Symbol — company — verified result date — source"></textarea></div><div><b>Pre-Market Gainers</b><textarea id="pmGainers" placeholder="Enter symbols, e.g. TCS, BEL, SBIN"></textarea></div><div><b>Pre-Market Losers</b><textarea id="pmLoosers" placeholder="Enter symbols, e.g. INFY, HDFCBANK"></textarea></div><div><b>Premarket / watch notes</b><textarea id="premarket" placeholder="Symbol — gap % — volume — index context — timestamp"></textarea></div></div><div class="footnote">Added news and pre-market details appear beside matching stocks in the watchlist.</div></section>
 <section id="focusReport" aria-label="Today's watchlist report"><div class="report-head"><h1>F&amp;O TODAY — WATCHLIST BRIEF</h1><p>Bullish and bearish candidates · Setup and market confirmations</p></div><div class="report-kpis"><div class="report-kpi"><b id="rpBull">—</b><span>Bullish candidates</span></div><div class="report-kpi"><b id="rpBear">—</b><span>Bearish candidates</span></div><div class="report-kpi"><b id="rpOverlap">—</b><span>3-source overlaps</span></div><div class="report-kpi"><b>09:20+</b><span>Wait for completed 5-minute trigger</span></div></div><div class="report-columns report-stacked"><div class="report-side bull"><h2>▲ BULLISH WATCHLIST</h2><table class="report-table"><thead><tr><th style="width:4%">#</th><th style="width:10%">Stock</th><th style="width:6%">AI</th><th style="width:22%">Setup evidence</th><th style="width:7%">News</th><th style="width:7%">Results</th><th style="width:22%">Pre-market</th><th style="width:7%">Score</th><th style="width:15%">Comments</th></tr></thead><tbody id="rpBullRows"></tbody></table></div><div class="report-side bear"><h2>▼ BEARISH WATCHLIST</h2><table class="report-table"><thead><tr><th style="width:4%">#</th><th style="width:10%">Stock</th><th style="width:6%">AI</th><th style="width:22%">Setup evidence</th><th style="width:7%">News</th><th style="width:7%">Results</th><th style="width:22%">Pre-market</th><th style="width:7%">Score</th><th style="width:15%">Comments</th></tr></thead><tbody id="rpBearRows"></tbody></table></div></div><div class="report-note"><b>Entry:</b> Wait for a confirmed 5-minute breakout or breakdown after 09:20. Set your stop and risk before entry.</div></section>
@@ -1043,6 +1051,10 @@ function renderConfluence(){
     th.textContent=label+(th.dataset.sort===headerSort.key?(headerSort.dir==="asc"?" ↑":" ↓"):" ↕");
   });
   visibleWorkspaceRows=arr.slice();
+  const tvSymbols=visibleWorkspaceRows.map(x=>"NSE:"+String(x.Symbol||"").trim().toUpperCase()).filter(x=>x!=="NSE:").join(", ");
+  const tvBox=$("tvWatchlistSymbols"),tvCount=$("tvWatchlistCount");
+  if(tvBox)tvBox.value=tvSymbols;
+  if(tvCount)tvCount.textContent=`${visibleWorkspaceRows.length} symbols · comma-separated · NSE format`;
   body.innerHTML="";
   arr.forEach((x,i)=>{
     const tr=document.createElement("tr");
@@ -1169,6 +1181,21 @@ function escapeHtml(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"
 function xmlEscape(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}
 
 
+$("copyTvWatchlist").onclick=async()=>{
+ const box=$("tvWatchlistSymbols"),symbols=box?.value||"";
+ if(!symbols){$("status").textContent="No filtered symbols to copy. Change the filter or upload scanner data.";return;}
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(symbols);
+  else{
+   box.focus();box.select();box.setSelectionRange(0,box.value.length);
+   if(!document.execCommand("copy"))throw new Error("Copy was blocked by this browser.");
+  }
+  $("status").textContent=`Copied ${visibleWorkspaceRows.length} filtered NSE symbols for TradingView.`;
+ }catch(e){
+  box.focus();box.select();box.setSelectionRange(0,box.value.length);
+  $("status").textContent="Select the highlighted symbols and copy manually (Ctrl+C / Copy).";
+ }
+};
 function filteredExportTitle(){
  const search=String($("search")?.value||"").trim();
  const filter=$("filter")?.selectedOptions?.[0]?.textContent||"All stocks";
