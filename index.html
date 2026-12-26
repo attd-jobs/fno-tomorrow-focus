@@ -187,6 +187,78 @@ body[data-theme="white"] .stock .rank,body[data-theme="white"] .stock .score{col
 .outcome-tag.aligned{background:#14583f;color:#c4f8df;border:1px solid #36a879}
 .outcome-tag.against{background:#642637;color:#ffd2d9;border:1px solid #c15b72}
 .outcome-tag.pending{background:#594817;color:#fff0b5;border:1px solid #b18b31}
+
+/* v75 visual consistency pass — presentation only */
+:root{
+ --ui-font:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+ --ui-radius:12px;
+}
+html,body{font-family:var(--ui-font)!important;font-size:14px!important;line-height:1.5!important}
+body{letter-spacing:0!important;-webkit-font-smoothing:antialiased}
+h1{font-size:24px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.35px!important}
+h2,.panel h2{font-size:16px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:0!important}
+h3{font-size:14px!important;line-height:1.35!important;font-weight:700!important}
+p,.hint,.muted,.sub,.footnote{line-height:1.5!important}
+.panel{border-radius:var(--ui-radius)!important;padding:16px!important;margin-bottom:14px!important}
+.panel h2{margin-bottom:12px!important}
+.upload{min-width:0!important;padding:13px!important;border-radius:10px!important}
+.upload strong{font-size:13px!important;line-height:1.4!important;font-weight:700!important;overflow-wrap:anywhere}
+.upload .source{font-size:10px!important;letter-spacing:.7px!important;font-weight:700!important}
+.upload .hint{font-size:12px!important;line-height:1.5!important}
+.upload input[type=file]{font-size:12px!important;max-width:100%;min-width:0}
+#r2gState,#tcState,#aiState{
+ display:block!important;font-size:14px!important;line-height:1.35!important;
+ font-weight:700!important;letter-spacing:0!important;overflow-wrap:anywhere;
+ color:var(--green)!important
+}
+.panel .grid3 .stat{min-height:68px!important;padding:11px 12px!important}
+.panel .grid3 .stat b{font-size:14px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:0!important}
+.panel .grid3 .stat span{font-size:11px!important;line-height:1.4!important;font-weight:600!important;margin-top:4px!important}
+.stat{border-radius:10px!important}
+button,select,input,textarea{font-family:var(--ui-font)!important;font-size:13px!important;line-height:1.35!important}
+button{
+ min-height:38px!important;padding:9px 13px!important;border-radius:9px!important;
+ font-size:12px!important;font-weight:700!important;letter-spacing:0!important;
+ box-shadow:none!important;transform:none!important
+}
+button:hover{transform:translateY(-1px)!important}
+button:disabled{opacity:.55!important;cursor:not-allowed!important;transform:none!important}
+button:not(.primary):not(.good):not(.danger){
+ background:var(--surface2,#1b3048)!important;color:var(--txt,#edf5ff)!important;
+ border:1px solid var(--line,#2a4058)!important
+}
+button.primary{background:#245f98!important;color:#fff!important;border:1px solid #367bb8!important}
+button.good{background:#176347!important;color:#fff!important;border:1px solid #238866!important}
+button.danger{background:#963b50!important;color:#fff!important;border:1px solid #bd536b!important}
+.controls,.actions{gap:8px!important;align-items:center!important}
+table{font-size:12px!important;line-height:1.4!important}
+th{font-size:11px!important;font-weight:700!important;letter-spacing:.2px!important}
+td{font-size:12px!important}
+th,td{padding:9px 10px!important}
+input,select,textarea{min-height:38px!important}
+textarea{line-height:1.5!important}
+.pill{font-size:10px!important;font-weight:700!important;letter-spacing:.45px!important}
+@media(max-width:760px){
+ h1{font-size:20px!important}
+ .panel{padding:12px!important}
+ .panel .grid3{grid-template-columns:1fr!important}
+ button{min-height:36px!important;padding:8px 11px!important}
+}
+
+
+/* v84: unmistakable contrast for symbol suggestions and compact setup labels */
+.symbol-suggest{background:#2b2110!important;border:1px solid #d89a28!important;box-shadow:inset 4px 0 0 #f5b942!important;border-radius:9px!important}
+.symbol-suggest .suggest-label{color:#ffd477!important;font-weight:800!important}
+.symbol-suggest button{background:#4a3514!important;border:1px solid #e0a12e!important;color:#fff0c8!important;font-weight:800!important}
+.symbol-suggest button small{color:#ffe2a0!important}
+.symbol-suggest button:hover{background:#634719!important;border-color:#ffd477!important}
+.pm-mover-row{align-items:center!important;gap:16px!important;padding:11px 2px!important}
+.pm-mover-left{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0}
+.pm-mover-row .pm-symbol{display:block!important;font-size:14px!important;font-weight:850!important;letter-spacing:.25px!important;color:var(--text)!important}
+.pm-selection-tags{display:flex!important;flex-wrap:wrap!important;gap:4px!important}
+.pm-selection-tag{display:inline-flex!important;align-items:center!important;padding:2px 6px!important;border-radius:5px!important;font-size:10px!important;line-height:1.35!important;font-weight:750!important;color:#cbdcf4!important;background:#243b58!important;border:1px solid #426184!important}
+.pm-mover-row .pm-meta{font-size:11px!important;white-space:nowrap!important;color:var(--muted)!important}
+@media(max-width:600px){.pm-mover-row{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}.pm-mover-row .pm-meta{text-align:left!important}}
 </style><style>
 .sort-head{background:transparent;border:0;color:inherit;font:inherit;font-weight:700;padding:2px 0;cursor:pointer;text-align:left;white-space:nowrap}
 .sort-head:hover{color:var(--gold);text-decoration:underline}
@@ -797,6 +869,9 @@ body:not(.theme-light) #central-workspace #showNewsResults,
 body:not(.theme-light) #central-workspace #showAllStocks{
   background:#24384c!important;color:#e5edf6!important;border:1px solid #52677c!important;
 }
+#central-workspace #sortMaxConfluence{
+  background:#1d5f9f!important;color:#fff!important;border:1px solid #1d5f9f!important;
+}
 </style>
 
 <style>
@@ -804,6 +879,65 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 .upload .state{display:block;min-height:20px;line-height:1.45}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style id="typography-v85">
+/* v85 — unified, compact typography across the entire dashboard */
+html,body,button,input,select,textarea{font-family:Inter,Arial,Helvetica,sans-serif!important}
+html,body{font-size:14px!important;line-height:1.45!important}
+h1{font-size:21px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.25px!important}
+h2,.panel h2{font-size:16px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:0!important}
+h3,.direction-card h3{font-size:13px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:.025em!important}
+p,.sub,.hint,.notice,.footnote,.detail{line-height:1.45!important}
+.sub{font-size:12px!important}
+.notice{font-size:12px!important;padding:10px 13px!important}
+.footnote{font-size:11px!important}
+.upload strong{font-size:13px!important;font-weight:700!important}
+.upload .hint{font-size:12px!important}
+.stat{padding:14px!important}
+.stat b{font-size:24px!important;line-height:1.15!important;font-weight:750!important;letter-spacing:-.25px!important}
+.stat span{font-size:11px!important;line-height:1.4!important;font-weight:600!important}
+.direction-card h3{padding:11px 13px!important;font-size:12px!important;font-weight:750!important;letter-spacing:.045em!important}
+.stock{padding:11px 13px!important;grid-template-columns:24px minmax(0,1fr) auto!important;gap:9px!important}
+.rank{font-size:13px!important;font-weight:700!important}
+.symbol{font-size:14px!important;line-height:1.35!important;font-weight:750!important;letter-spacing:0!important}
+.detail{font-size:11px!important;line-height:1.4!important}
+.score{font-size:16px!important;line-height:1.3!important;font-weight:750!important}
+.chips{gap:4px!important;margin-top:6px!important}
+.chip{font-size:9px!important;line-height:1.25!important;padding:3px 6px!important;font-weight:700!important}
+button,select,input,textarea{font-size:12px!important;line-height:1.35!important}
+button{padding:8px 11px!important;font-weight:700!important}
+.copy-tools select,.copy-tools button{font-size:12px!important;padding:7px 9px!important}
+.pm-mover-row{padding:8px 2px!important;gap:12px!important;font-size:12px!important}
+.pm-mover-row .pm-symbol{font-size:13px!important;line-height:1.3!important;font-weight:750!important}
+.pm-selection-tag{font-size:9px!important;line-height:1.25!important;padding:2px 5px!important;font-weight:700!important}
+.pm-mover-row .pm-meta{font-size:11px!important;line-height:1.3!important}
+.symbol-suggest .suggest-label{font-size:11px!important}
+.symbol-suggest button{font-size:12px!important;padding:7px 9px!important}
+.symbol-suggest button small{font-size:10px!important}
+table,.tablewrap table{font-size:11px!important;line-height:1.35!important}
+th,.tablewrap th{font-size:10px!important;padding:9px 10px!important;font-weight:700!important}
+td,.tablewrap td{font-size:11px!important;padding:9px 10px!important}
+.pill{font-size:10px!important}
+@media(max-width:760px){
+ h1{font-size:19px!important}
+ h2,.panel h2{font-size:15px!important}
+ .stat{padding:12px!important}
+ .stat b{font-size:22px!important}
+ .direction-card h3{font-size:11px!important;padding:10px 11px!important}
+}
+</style>
+<style id="workspace-autocomplete-v86">
+/* v86 — Central Workspace F&O-universe autocomplete */
+.workspace-search-wrap{position:relative!important;align-items:flex-start!important}
+.workspace-search-wrap #search{flex:1 1 420px;min-width:220px}
+.workspace-search-suggestions{display:none;position:absolute;z-index:50;top:calc(100% + 3px);left:0;right:165px;max-height:280px;overflow:auto;background:#102238;border:1px solid #47729a;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:5px}
+.workspace-search-suggestions.show{display:block}
+.workspace-search-suggestions button{display:flex!important;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:8px 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#e8f1fa!important;font-size:12px!important}
+.workspace-search-suggestions button:hover,.workspace-search-suggestions button[aria-selected="true"]{background:#234563!important}
+.workspace-search-suggestions .ws-symbol{font-weight:800;color:#fff}
+.workspace-search-suggestions .ws-company{font-size:11px;color:#a9bfd3;margin-left:12px;text-align:right}
+.workspace-search-suggestions .ws-hint{padding:7px 9px;color:#f5c66b;font-size:10px;font-weight:700}
+@media(max-width:600px){.workspace-search-suggestions{right:0}.workspace-search-wrap #filter{width:100%}}
+</style>
 </head><body>
 <div class="desk-shell">
 <aside class="desk-sidebar" aria-label="Main workspace navigation">
@@ -812,7 +946,6 @@ body:not(.theme-light) #central-workspace #showAllStocks{
   <nav class="desk-nav">
     <a class="active" href="#top"><span>▦</span>Overview</a>
     <a href="#tomorrow-focus"><span>◈</span>Tomorrow's focus</a>
-    <a href="#oiPanel"><span>⌁</span>Futures intelligence</a>
     <a href="#scanner-inputs"><span>▤</span>Scanner comparison</a>
     <a href="#central-workspace"><span>⌕</span>Stock workspace</a>
     <a href="#reports-export"><span>⇩</span>Reports &amp; exports</a>
@@ -820,34 +953,36 @@ body:not(.theme-light) #central-workspace #showAllStocks{
   <div class="desk-sidebar-note"><b>Selection discipline</b><p>Shortlist first. Wait for a confirmed 5-minute move before considering an entry.</p></div>
 </aside>
 <div class="desk-main"><main id="app">
-<header id="top"><div><h1>✦ F&amp;O Tomorrow Focus</h1><div class="sub">3-Scanner Intelligence · S7 setup labels · R2G uses 5-minute data · AI + TC-MC = Daily</div></div><div class="controls"><span class="pill">LIVE WORKSPACE · UPLOAD LATEST DATA</span><label class="theme-label no-print" for="themeSelect">Theme</label><select id="themeSelect" class="theme-select no-print" aria-label="Choose whole-page theme"><option value="dark" selected>Dark desk</option><option value="light">Light desk</option></select></div></header>
-<section class="panel" id="scanner-inputs"><h2>📡 Scanner data centre</h2><div class="uploads">
-<div class="upload"><div class="source">Input 01 · 5-minute</div><strong>R2G / S7 Scanner</strong><div class="hint">S7 BOB, BOB+, A+, A++ and priority score</div><input type="file" id="r2gFile" accept=".csv"><div class="state" id="r2gState">Awaiting latest CSV upload</div></div>
-<div class="upload"><div class="source">Input 02 · Daily</div><strong>Daily TC-MC Screener</strong><div class="hint">LTC, MTC, TC, S9, Rare S9, Brahmos and ages</div><input type="file" id="tcFile" accept=".csv"><div class="state" id="tcState">Awaiting latest CSV upload</div></div>
-<div class="upload"><div class="source">Input 03 · Daily</div><strong>IGCIS AI Screener</strong><div class="hint">Daily Bull/Bear scores, selection, extension and MVR</div><input type="file" id="aiFile" accept=".csv"><div class="state" id="aiState">Awaiting latest CSV upload</div></div>
-</div><div class="footnote">Upload newer exports to replace each input. Stocks are matched by Symbol; the latest exports are matched by Symbol and merged into one comparison table.</div></section>
-<section class="panel" id="oiPanel"><h2>📈 Futures Price + OI Intelligence</h2>
-<div class="two">
- <div class="upload"><div class="source">Input 04A · Prior session</div><strong>Prior NSE F&amp;O Bhavcopy ZIP</strong><div class="hint">Upload the previous trading session F&amp;O Bhavcopy ZIP for positioning comparison.</div><input type="file" id="oiInitialFile" accept=".zip,.csv"><div class="state" id="oiInitialState">No prior Bhavcopy uploaded</div></div>
- <div class="upload"><div class="source">Input 04B · Latest session</div><strong>Latest NSE F&amp;O Bhavcopy ZIP</strong><div class="hint">Upload the latest session F&amp;O Bhavcopy ZIP. Uses stock futures (STF) and automatically selects the next-month contract where available.</div><input type="file" id="oiLatestFile" accept=".zip,.csv"><div class="state" id="oiLatestState">No latest Bhavcopy uploaded</div></div>
+<header id="top"><div><h1>✦ F&amp;O Tomorrow Focus</h1><div class="sub">Selection → Setup → Execution · S7 / S9 / AI · News, Results & Pre-Market support</div></div><div class="controls"><span class="pill">LIVE WORKSPACE · UPLOAD LATEST DATA</span><label class="theme-label no-print" for="themeSelect">Theme</label><select id="themeSelect" class="theme-select no-print" aria-label="Choose whole-page theme"><option value="dark" selected>Dark desk</option><option value="light">Light desk</option></select></div></header>
+<section class="panel" id="scanner-inputs"><h2>📡 Scanner data centre</h2>
+<div class="upload">
+ <div class="source">Input 01 · All screeners</div><strong>Upload your 3 screener CSVs together</strong>
+ <div class="hint">Select R2G / S7 (5-minute), Daily TC-MC and IGCIS AI CSV exports in one selection. The dashboard detects each screener from its column headers, then merges stocks by Symbol. You can also upload only the files you have updated.</div>
+ <input type="file" id="scannerFiles" accept=".csv,text/csv" multiple>
+ <div class="state" id="scannerFilesState">Awaiting screener CSV files</div>
+ <div class="grid3" style="margin-top:10px">
+  <div class="stat blue"><b id="r2gState">Not uploaded</b><span>R2G / S7 · 5-minute</span></div>
+  <div class="stat blue"><b id="tcState">Not uploaded</b><span>TC-MC · Daily</span></div>
+  <div class="stat blue"><b id="aiState">Not uploaded</b><span>IGCIS AI · Daily</span></div>
+ </div>
 </div>
-<div class="grid4" style="margin-top:10px">
- <div class="stat blue"><b id="oiMatched">—</b><span>Matched OI stocks</span></div>
- <div class="stat green"><b id="oiLong">—</b><span>Long Buildup</span></div>
- <div class="stat red"><b id="oiShort">—</b><span>Short Buildup</span></div>
- <div class="stat gold"><b id="oiChanged">—</b><span>Sentiment changed</span></div>
- <div class="stat green"><b id="oiAccel">—</b><span>Accelerating OI</span></div>
- <div class="stat red"><b id="oiDecel">—</b><span>Decelerating OI</span></div>
- <div class="stat blue"><b id="oiStable">—</b><span>Stable OI</span></div>
+<div class="footnote">Each newly uploaded file replaces only its matching screener. The combined table refreshes after all selected files are processed.</div></section>
+<section class="panel" id="pre-market-upload"><h2>🌅 Pre-market data</h2><div class="hint" style="margin-bottom:9px">Use the latest NSE pre-open CSV as supporting evidence for tomorrow’s stock selection.</div><div class="upload" style="margin-top:10px">
+ <div class="source">Input 02 · Pre-open session</div><strong>Upload NSE F&amp;O Pre-Market CSV</strong>
+ <div class="hint">Download the F&amp;O pre-open data from NSE, then upload its CSV here. The dashboard matches symbols and captures indicative price, percentage change and quantity.</div>
+ <p class="hint" style="margin:7px 0"><a href="https://www.nseindia.com/market-data/pre-open-market" target="_blank" rel="noopener noreferrer">Open official NSE Pre-Open Market ↗</a></p>
+ <input type="file" id="preMarketFile" accept=".csv,text/csv">
+ <div class="state" id="preMarketState">No Pre-Market CSV uploaded</div></section>
+<section class="panel" id="hotness-engine"><h2>🔥 Pre-Market Hotness & Market Focus</h2><div class="grid4"><div class="stat blue"><b id="pmTopCount">—</b><span>Combined Top 10 movers</span></div><div class="stat green"><b id="pmTopGainers">—</b><span>Gainers in Top 10</span></div><div class="stat red"><b id="pmTopLosers">—</b><span>Losers in Top 10</span></div><div class="stat gold"><b id="marketFocus">Awaiting data</b><span>Market focus</span></div></div><div class="two" style="margin-top:10px">
+<div class="direction-card"><h3>📊 Combined Pre-Market Top 10</h3><div class="copy-tools no-print"><button type="button" class="copy-watchlist" data-copy-list="pmTop10">Copy Top 10</button></div><div id="pmTop10List" class="pm-mover-list">Upload Pre-Market CSV to view the top movers.</div></div>
+<div class="direction-card"><h3>🎯 Your Selected Stocks in Pre-Market Top 10</h3><div class="copy-tools no-print"><button type="button" class="copy-watchlist" data-copy-list="pmSelected">Copy matched stocks</button></div><div id="pmSelectedList" class="pm-mover-list">Upload screeners and Pre-Market CSV to see matching selections.</div></div>
 </div>
-<div class="footnote" id="oiStatus">Upload prior and latest NSE F&amp;O Bhavcopy ZIP files. The dashboard uses stock futures (STF), matching expiry across sessions, and calculates price change + OI change for positioning.</div>
-<div class="tablewrap" style="margin-top:9px;max-height:280px"><table><thead><tr><th><button class="sort-head" onclick="sortOITable(0)">Symbol ↕</button></th><th><button class="sort-head" onclick="sortOITable(1)">Price change % ↕</button></th><th><button class="sort-head" onclick="sortOITable(2)">Futures OI change % ↕</button></th><th><button class="sort-head" onclick="sortOITable(3)">Δ OI change (pp) ↕</button></th><th><button class="sort-head" onclick="sortOITable(4)">OI momentum ↕</button></th><th><button class="sort-head" onclick="sortOITable(5)">Initial sentiment ↕</button></th><th><button class="sort-head" onclick="sortOITable(6)">Latest sentiment ↕</button></th><th><button class="sort-head" onclick="sortOITable(7)">Change since last upload ↕</button></th></tr></thead><tbody id="oiRows"><tr><td colspan="8">No F&amp;O Bhavcopy uploaded.</td></tr></tbody></table></div>
-</section>
+<div class="two" style="margin-top:10px"><div class="direction-card"><h3 class="bullhead">☀️ HOT BULLISH</h3><div class="copy-tools no-print"><select id="hotBullCopyCount" aria-label="Bullish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="hotBull">Copy symbols</button></div><div id="hotBull">No news/results-confirmed bullish selections yet.</div></div><div class="direction-card"><h3 class="bearhead">☀️ HOT BEARISH</h3><div class="copy-tools no-print"><select id="hotBearCopyCount" aria-label="Bearish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="hotBear">Copy symbols</button></div><div id="hotBear">No news/results-confirmed bearish selections yet.</div></div></div><div class="two" style="margin-top:10px"><div class="direction-card"><h3 class="bullhead">🔥 SUPER HOT BULLISH</h3><div class="copy-tools no-print"><select id="superHotBullCopyCount" aria-label="Super Hot Bullish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="superHotBull">Copy symbols</button></div><div id="superHotBull">Upload scanner + pre-market + add news/results confirmation.</div></div><div class="direction-card"><h3 class="bearhead">🔥 SUPER HOT BEARISH</h3><div class="copy-tools no-print"><select id="superHotBearCopyCount" aria-label="Super Hot Bearish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="superHotBear">Copy symbols</button></div><div id="superHotBear">Upload scanner + pre-market + add news/results confirmation.</div></div></div><div class="footnote">Combined Top 10 = largest absolute % changes in the uploaded Pre-Market CSV. Super Hot requires an existing directional selection + News or Results confirmation + matching direction in this Top 10. Market focus is a breadth clue, not an entry signal.</div></section>
 <section class="panel" id="market-snapshot"><h2>📊 Combined universe snapshot</h2><div class="grid4">
 <div class="stat blue"><b id="universe">0</b><span>Matched F&amp;O symbols</span></div><div class="stat green"><b id="bullN">—</b><span>Daily AI bullish selections</span></div><div class="stat red"><b id="bearN">—</b><span>Daily AI bearish selections</span></div><div class="stat gold"><b id="overlapN">—</b><span>3-source setup overlaps</span></div></div></section>
 <section class="panel" id="tomorrow-focus"><h2>🏆 Tomorrow's focus candidates</h2><div class="notice">Shortlisted stocks for tomorrow. R2G score is a ranking input; S7 labels are 5-minute setups; LTC/MTC/TC/S9/Brahmos are daily signals. Wait for a confirmed 5-minute move before considering an entry.</div><div class="two" style="margin-top:10px">
-<div class="direction-card"><h3 class="bullhead">▲ TOP 10 BULLISH FOCUS</h3><div id="bullTop"></div></div>
-<div class="direction-card"><h3 class="bearhead">▼ TOP 10 BEARISH FOCUS</h3><div id="bearTop"></div></div>
+<div class="direction-card"><h3 class="bullhead">▲ TOP 10 BULLISH FOCUS</h3><div class="copy-tools no-print"><select id="bullTopCopyCount" aria-label="Top Bullish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="bullTop">Copy symbols</button></div><div id="bullTop"></div></div>
+<div class="direction-card"><h3 class="bearhead">▼ TOP 10 BEARISH FOCUS</h3><div class="copy-tools no-print"><select id="bearTopCopyCount" aria-label="Top Bearish copy count"><option value="10">Top 10</option><option value="20">Top 20</option></select><button type="button" class="copy-watchlist" data-copy-list="bearTop">Copy symbols</button></div><div id="bearTop"></div></div>
 </div><div class="footnote">Ranking compares AI directional score + 5-minute R2G/S7 priority + daily TC-MC setup evidence. Scores are transparent weighted comparison points, not probabilities.</div></section>
 
 
@@ -855,19 +990,19 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 <section class="panel" id="results-calendar"><h2>📅 Results Stocks — upcoming earnings</h2><div class="controls no-print"><input id="resultsUrl" type="url" style="flex:1;min-width:300px" placeholder="Paste results-calendar URL (Dhan / Research360)"><button class="primary" id="fetchResults">Fetch calendar &amp; match F&amp;O stocks</button></div><div class="footnote" id="resultsStatus">The online service will attempt to extract company names and source-confirmed result dates. Dynamic or blocked calendars will be marked unavailable, never guessed.</div><div class="tablewrap" style="margin-top:9px;max-height:240px"><table><thead><tr><th>Symbol</th><th>Company</th><th>Result date</th><th>Event</th><th>F&amp;O match</th><th>Source</th></tr></thead><tbody id="resultsRows"><tr><td colspan="6" class="muted">Paste a results-calendar URL to discover matching F&amp;O stocks.</td></tr></tbody></table></div><div class="footnote">Results are event risk only; they do not add bullish or bearish points. Dates must be source-confirmed.</div></section>
 
 <section class="panel" id="central-workspace"><div class="controls" style="justify-content:space-between"><h2 id="workspaceHeading">🔎 Central workspace — all 0 F&O stocks</h2><span id="count" class="muted">Loading scanner data…</span></div>
-<div class="controls no-print" style="margin-bottom:9px"><input id="search" placeholder="Search symbol / company"><select id="filter"><option value="all">All stocks</option><option value="news">News matches</option><option value="results">Results matches</option><option value="newsresults">News + Results matches</option><option value="pmgainers">Pre-Market Gainers</option><option value="pmloosers">Pre-Market Losers</option><option value="bullshort">Top 10 Bullish shortlist</option><option value="bearshort">Top 10 Bearish shortlist</option><option value="bullish">AI bullish</option><option value="bearish">AI bearish</option><option value="skip">AI skip</option><option value="LTC">LTC</option><option value="MTC">MTC</option><option value="TC">TC</option><option value="S9">S9</option><option value="RARE S9">Rare S9</option><option value="BRAHMOS">Brahmos</option><option value="S7">S7 any</option><option value="oiBull">OI bullish</option><option value="oiBear">OI bearish</option><option value="oiChanged">OI changed</option><option value="overlap">3-source overlap</option></select></div>
+<div class="controls no-print workspace-search-wrap" style="margin-bottom:9px"><input id="search" placeholder="Search symbol / company"><div id="workspaceSearchSuggestions" class="workspace-search-suggestions" role="listbox" aria-label="Matching F&O stocks"></div><select id="filter"><option value="all">All stocks</option><option value="news">News matches</option><option value="results">Results matches</option><option value="newsresults">News + Results matches</option><option value="pmgainers">Pre-Market Gainers</option><option value="pmloosers">Pre-Market Losers</option><option value="bullshort">Top 10 Bullish shortlist</option><option value="bearshort">Top 10 Bearish shortlist</option><option value="bullish">AI bullish</option><option value="bearish">AI bearish</option><option value="skip">AI skip</option><option value="LTC">LTC</option><option value="MTC">MTC</option><option value="TC">TC</option><option value="S9">S9</option><option value="RARE S9">Rare S9</option><option value="BRAHMOS">Brahmos</option><option value="S7">S7 any</option><option value="overlap">3-source overlap</option></select></div>
 <div class="controls no-print" id="dynamicScreenerFilters" style="margin:0 0 10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);display:block">
  <strong style="display:block;margin-bottom:8px">Build your own combined stock filter</strong>
- <div class="muted" style="margin-bottom:10px">Add as many conditions as you need. All conditions are combined with AND.</div>
+ <div class="muted" style="margin-bottom:10px">Select the signals you want. A selected signal must be present (value 1 / active) in that stock's uploaded screener. All selections are combined with AND.</div>
  <div id="customFilterRows"></div>
  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
   <button type="button" id="addCustomFilter" class="primary">+ Add condition</button>
   <button type="button" id="applyCustomFilters" class="good">Apply filters</button>
   <button type="button" id="clearCustomFilters">Clear all</button>
-  <span id="dataFilterStatus" class="muted">Example: S7 A+ = 1 AND TC = 1 AND AI Daily Selection = 1.</span>
+  <span id="dataFilterStatus" class="muted">Example: S7 A+ AND ATC AND AI Bullish.</span>
  </div>
 </div>
-<div class="actions no-print" style="margin:8px 0"><button class="primary" id="exportFilteredExcel">Export Filtered Excel</button><button class="primary" id="exportFilteredPdf">Export Filtered PDF</button><button class="good" id="showBullShort">Generate Top 10 Bullish</button><button class="danger" id="showBearShort">Generate Top 10 Bearish</button><button id="showNewsResults">Show News / Results Matches</button><button id="showAllStocks">Show All 0 Stocks</button></div>
+<div class="actions no-print" style="margin:8px 0"><button class="primary" id="exportFilteredExcel">Download Filtered Table · Excel</button><button class="primary" id="exportFilteredPdf">Download Filtered Table · PDF</button><button class="primary" id="sortMaxConfluence" title="Rank by number of distinct S7, TC-MC and AI signals first">Sort: Max Setups &amp; Selections</button><button id="showNewsResults">Show News / Results Matches</button><button id="showAllStocks">Show All 0 Stocks</button></div>
 <div class="tv-watchlist no-print" style="margin:12px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
   <div><strong>TradingView watchlist · filtered symbols</strong><div class="hint" id="tvWatchlistCount">0 symbols · comma-separated · NSE format</div></div>
@@ -876,11 +1011,22 @@ body:not(.theme-light) #central-workspace #showAllStocks{
  <textarea id="tvWatchlistSymbols" readonly rows="2" aria-label="Comma-separated TradingView watchlist symbols" style="width:100%;min-height:58px;resize:vertical;font:13px/1.5 ui-monospace,monospace" placeholder="Filtered symbols will appear here, e.g. NSE:RELIANCE, NSE:TCS"></textarea>
  <div class="hint" style="margin-top:6px">Updates with the selected filter, search and table order. Copy and paste the list into TradingView's watchlist import.</div>
 </div>
-<div class="tablewrap"><table><thead><tr><th data-sort="rank" title="Click to sort">Rank ↕</th><th data-sort="symbol" title="Click to sort">Symbol ↕</th><th data-sort="r2g" title="Click to sort">R2G score / S7 setups ↕</th><th data-sort="ai" title="Click to sort">AI Daily ↕</th><th data-sort="tc" title="Click to sort">TC-MC Daily ↕</th><th data-sort="news" title="Click to sort">News ↕</th><th data-sort="results" title="Click to sort">Results ↕</th><th data-sort="premarket" title="Click to sort">Pre-Market ↕</th><th data-sort="oi" title="Click to sort">OI ↕</th><th data-sort="overlap" title="Click to sort">Technical overlap ↕</th><th data-sort="direction" title="Click to sort">Direction ↕</th><th data-sort="score" title="Click to sort">Combined score ↕</th></tr></thead><tbody id="confluenceRows"></tbody></table></div></section>
-<section class="panel" id="manual-context"><h2>🗒️ Manual news / premarket context for tomorrow</h2><div class="two"><div><b>News & corporate announcements</b><textarea id="news" placeholder="Symbol — headline — source — timestamp — expected impact"></textarea></div><div><b>Results stocks / announced dates</b><textarea id="resultNotes" placeholder="Symbol — company — verified result date — source"></textarea></div><div><b>Pre-Market Gainers</b><textarea id="pmGainers" placeholder="Enter symbols, e.g. TCS, BEL, SBIN"></textarea></div><div><b>Pre-Market Losers</b><textarea id="pmLoosers" placeholder="Enter symbols, e.g. INFY, HDFCBANK"></textarea></div><div><b>Premarket / watch notes</b><textarea id="premarket" placeholder="Symbol — gap % — volume — index context — timestamp"></textarea></div></div><div class="footnote">Added news and pre-market details appear beside matching stocks in the watchlist.</div></section>
+<div class="tablewrap"><table><thead><tr><th data-sort="rank" title="Click to sort">Rank ↕</th><th data-sort="symbol" title="Click to sort">Symbol ↕</th><th data-sort="r2g" title="Click to sort">R2G score / S7 setups ↕</th><th data-sort="ai" title="Click to sort">AI Daily ↕</th><th data-sort="tc" title="Click to sort">TC-MC Daily ↕</th><th data-sort="news" title="Click to sort">News ↕</th><th data-sort="results" title="Click to sort">Results ↕</th><th data-sort="premarket" title="Click to sort">Pre-Market ↕</th><th data-sort="setups" title="Click to sort">Setups + selections ↕</th><th data-sort="overlap" title="Click to sort">Source overlap ↕</th><th data-sort="direction" title="Click to sort">Direction ↕</th><th data-sort="score" title="Click to sort">Combined score ↕</th></tr></thead><tbody id="confluenceRows"></tbody></table></div></section>
+<section class="panel" id="manual-context"><h2>🗒️ Manual news / premarket context for tomorrow</h2><div class="two"><div><b>News & corporate announcements</b><textarea id="news" placeholder="Symbol — headline — source — timestamp — expected impact"></textarea><div class="symbol-suggest" id="newsSuggestions" aria-live="polite"></div></div><div><b>Results stocks / announced dates</b><textarea id="resultNotes" placeholder="Symbol — company — verified result date — source"></textarea><div class="symbol-suggest" id="resultNotesSuggestions" aria-live="polite"></div></div><div><b>Pre-Market Gainers</b><textarea id="pmGainers" placeholder="Enter symbols, e.g. TCS, BEL, SBIN"></textarea><div class="symbol-suggest" id="pmGainersSuggestions" aria-live="polite"></div></div><div><b>Pre-Market Losers</b><textarea id="pmLoosers" placeholder="Enter symbols, e.g. INFY, HDFCBANK"></textarea><div class="symbol-suggest" id="pmLoosersSuggestions" aria-live="polite"></div></div><div><b>Premarket / watch notes</b><textarea id="premarket" placeholder="Symbol — gap % — volume — index context — timestamp"></textarea><div class="symbol-suggest" id="premarketSuggestions" aria-live="polite"></div></div></div><div class="footnote">Added news and pre-market details appear beside matching stocks in the watchlist.</div></section>
 <section id="focusReport" aria-label="Today's watchlist report"><div class="report-head"><h1>F&amp;O TODAY — WATCHLIST BRIEF</h1><p>Bullish and bearish candidates · Setup and market confirmations</p></div><div class="report-kpis"><div class="report-kpi"><b id="rpBull">—</b><span>Bullish candidates</span></div><div class="report-kpi"><b id="rpBear">—</b><span>Bearish candidates</span></div><div class="report-kpi"><b id="rpOverlap">—</b><span>3-source overlaps</span></div><div class="report-kpi"><b>09:20+</b><span>Wait for completed 5-minute trigger</span></div></div><div class="report-columns report-stacked"><div class="report-side bull"><h2>▲ BULLISH WATCHLIST</h2><table class="report-table"><thead><tr><th style="width:4%">#</th><th style="width:10%">Stock</th><th style="width:6%">AI</th><th style="width:22%">Setup evidence</th><th style="width:7%">News</th><th style="width:7%">Results</th><th style="width:22%">Pre-market</th><th style="width:7%">Score</th><th style="width:15%">Comments</th></tr></thead><tbody id="rpBullRows"></tbody></table></div><div class="report-side bear"><h2>▼ BEARISH WATCHLIST</h2><table class="report-table"><thead><tr><th style="width:4%">#</th><th style="width:10%">Stock</th><th style="width:6%">AI</th><th style="width:22%">Setup evidence</th><th style="width:7%">News</th><th style="width:7%">Results</th><th style="width:22%">Pre-market</th><th style="width:7%">Score</th><th style="width:15%">Comments</th></tr></thead><tbody id="rpBearRows"></tbody></table></div></div><div class="report-note"><b>Entry:</b> Wait for a confirmed 5-minute breakout or breakdown after 09:20. Set your stop and risk before entry.</div></section>
 <section id="filteredPrint" aria-label="Filtered Central Workspace report" style="display:none"></section>
-<section class="panel no-print" id="reports-export"><h2>Export</h2><div class="actions"><button class="primary" id="exportAll">Export CSV</button><button class="good" id="exportFocus">Export Excel</button><button class="primary" id="focusPdf">Save as PDF</button><button id="pdf">Print Dashboard</button><button id="save">Save</button></div><div class="footnote" id="status">Export the watchlist or save the report as PDF.</div></section>
+<section class="panel no-print" id="reports-export">
+ <h2>Reports &amp; downloads</h2>
+ <div class="hint" style="margin-bottom:8px">Central Workspace exports are beside the table above. These downloads are for the separate ranked bullish / bearish watchlists and your working data.</div>
+ <div class="actions">
+  <button class="good" id="exportFocus">Download Top 10 Bullish &amp; Bearish · Excel</button>
+  <button class="primary" id="focusPdf">Download Top 10 Bullish &amp; Bearish · PDF</button>
+  <button id="exportAll">Download Combined Scanner Data · CSV</button>
+  <button id="save">Save workspace on this device</button>
+  <button id="pdf">Print full dashboard</button>
+ </div>
+ <div class="footnote" id="status">Upload your latest screeners, apply filters, then export the relevant report or data.</div>
+</section>
 <div class="footnote"></div>
 </main><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
@@ -897,6 +1043,117 @@ function reason(x){let a=[];if((num(x["R2G Priority Score"])||0)>0)a.push("R2G s
 function ranked(side){return data.filter(x=>bias(x)===side).map(x=>({...x,_points:points(x)})).sort((a,b)=>b._points-a._points||a.Symbol.localeCompare(b.Symbol))}
 function chip(label,cls=""){return `<span class="chip ${cls}">${label}</span>`}
 function renderTop(side){let id=side==="Bullish"?"bullTop":"bearTop",el=$(id),arr=ranked(side).slice(0,10);el.innerHTML="";if(!arr.length){el.textContent="No matching selections";return}arr.forEach((x,i)=>{let d=document.createElement("div");d.className="stock";let chips=s7flags(x).map(v=>chip("S7 "+v,"s7")).concat(dailyflags(x).map(v=>chip(v,v==="LTC"?"ltc":v==="MTC"?"mtc":v.includes("S9")?"s9":"")));d.innerHTML=`<div class="rank">${i+1}</div><div><div class="symbol">${x.Symbol}</div><div class="detail">${reason(x)}</div><div class="chips">${chips.join("")}</div></div><div class="score">${x._points}</div>`;el.append(d)})}
+
+
+function symbolNorm(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function editDistance(a,b){
+ const row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}
+ return row[b.length];
+}
+function symbolCandidates(query){
+ const q=symbolNorm(query);if(q.length<3)return [];
+ const list=[];
+ data.forEach(x=>{
+  const sym=String(x.Symbol||"").toUpperCase(),company=String(x.Description||"");
+  const sn=symbolNorm(sym),cn=symbolNorm(company);
+  let score=999;
+  if(sn===q)score=0;
+  else if(sn.startsWith(q))score=1+(sn.length-q.length)/100;
+  else if(cn.includes(q))score=2;
+  else if(q.length>=4){const d=editDistance(q,sn);if(d<=Math.max(1,Math.floor(q.length*.25)))score=3+d;}
+  if(score<999)list.push({sym,company,score});
+ });
+ return list.sort((a,b)=>a.score-b.score||a.sym.localeCompare(b.sym)).slice(0,5);
+}
+function activeSymbolToken(el){
+ const value=el.value||"",pos=el.selectionStart??value.length;
+ const before=value.slice(0,pos),match=before.match(/(?:^|[,;\n|—–])\s*([A-Za-z0-9.& -]{3,})$/);
+ if(match)return {query:match[1].trim(),start:pos-match[1].length,end:pos};
+ // For "SYMBOL — headline" fields, offer on the first segment only.
+ if(!/[,\n]/.test(before)){
+  const m=before.match(/^\s*([A-Za-z0-9.& -]{3,})$/);
+  if(m)return {query:m[1].trim(),start:before.length-m[1].length,end:pos};
+ }
+ return null;
+}
+function setupSymbolSuggestions(){
+ ["news","resultNotes","pmGainers","pmLoosers","premarket"].forEach(id=>{
+  const el=$(id),box=$(id+"Suggestions");if(!el||!box)return;
+  const update=()=>{
+   const token=activeSymbolToken(el),matches=token?symbolCandidates(token.query):[];
+   box.innerHTML="";
+   if(!matches.length){box.classList.remove("show");return;}
+   const label=document.createElement("span");label.className="suggest-label";label.textContent="Did you mean? Select the correct NSE symbol:";box.append(label);
+   matches.forEach(item=>{
+    const b=document.createElement("button");b.type="button";b.textContent=item.sym;
+    if(item.company){const small=document.createElement("small");small.textContent=item.company;b.append(small);}
+    b.addEventListener("click",()=>{
+     const t=activeSymbolToken(el);if(!t)return;
+     el.setRangeText(item.sym,t.start,t.end,"end");el.dispatchEvent(new Event("input",{bubbles:true}));el.focus();
+    });
+    box.append(b);
+   });
+   box.classList.add("show");
+  };
+  el.addEventListener("input",update);el.addEventListener("keyup",update);el.addEventListener("click",update);
+  el.addEventListener("blur",()=>setTimeout(()=>box.classList.remove("show"),180));
+  box.addEventListener("mousedown",e=>e.preventDefault());
+ });
+}
+
+
+function workspaceSearchMatches(query){
+ const q=String(query||"").trim().toLowerCase();if(q.length<1)return [];
+ const compact=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const qCompact=compact(q);
+ const scored=data.map(x=>{
+  const sym=String(x.Symbol||"").toUpperCase(),desc=String(x.Description||x.Company||x.company||"");
+  const s=sym.toLowerCase(),d=desc.toLowerCase(),sc=compact(sym),dc=compact(desc);
+  let score=999;
+  if(s===q)score=0;
+  else if(s.startsWith(q)||sc.startsWith(qCompact))score=1;
+  else if(d.includes(q)||dc.includes(qCompact))score=2;
+  else if(qCompact.length>=3){
+   const dist=(a,b)=>{let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=r[0];r[0]=i;for(let j=1;j<=b.length;j++){let old=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}return r[b.length]};
+   const delta=dist(qCompact,sc);
+   if(delta<=Math.max(1,Math.floor(qCompact.length*.25)))score=3+delta;
+  }
+  return {x,sym,desc,score};
+ }).filter(z=>z.score<999);
+ return scored.sort((a,b)=>a.score-b.score||a.sym.localeCompare(b.sym)).slice(0,8);
+}
+function setupWorkspaceSearch(){
+ const input=$("search"),box=$("workspaceSearchSuggestions");if(!input||!box)return;
+ let active=-1,last=[];
+ const hide=()=>{box.classList.remove("show");box.innerHTML="";active=-1};
+ const choose=item=>{input.value=item.sym;hide();masterMode="all";renderConfluence();input.focus()};
+ const update=()=>{
+  const q=input.value.trim();box.innerHTML="";active=-1;
+  if(!q||!data.length){hide();return}
+  last=workspaceSearchMatches(q);
+  if(!last.length){hide();return}
+  const hint=document.createElement("div");hint.className="ws-hint";hint.textContent="Matching symbols in your uploaded F&O universe";box.append(hint);
+  last.forEach((item,i)=>{
+   const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected","false");
+   const s=document.createElement("span");s.className="ws-symbol";s.textContent=item.sym;b.append(s);
+   if(item.desc){const d=document.createElement("span");d.className="ws-company";d.textContent=item.desc;b.append(d)}
+   b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("click",()=>choose(item));box.append(b);
+  });
+  box.classList.add("show");
+ };
+ input.addEventListener("input",update);
+ input.addEventListener("keydown",e=>{
+  if(!box.classList.contains("show"))return;
+  const buttons=[...box.querySelectorAll("button")];
+  if(e.key==="ArrowDown"){e.preventDefault();active=Math.min(active+1,buttons.length-1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();active=Math.max(active-1,0);}
+  else if(e.key==="Enter"&&active>=0){e.preventDefault();choose(last[active]);return;}
+  else if(e.key==="Escape"){hide();return;}
+  buttons.forEach((b,i)=>b.setAttribute("aria-selected",String(i===active)));
+ });
+ input.addEventListener("blur",()=>setTimeout(hide,180));
+}
 
 function mentionedSymbols(text){
   const source=String(text||"").toLowerCase();
@@ -921,9 +1178,28 @@ function normHead(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," 
 async function oiParseSnapshot(file,label){
  let csvText="";
  if(file.name.toLowerCase().endsWith(".zip")){
-   if(!window.JSZip)throw new Error("ZIP reader could not load. Check internet access, or extract the ZIP and upload its CSV.");
-   const zip=await JSZip.loadAsync(file);const entry=Object.values(zip.files).find(x=>!x.dir&&x.name.toLowerCase().endsWith(".csv"));
-   if(!entry)throw new Error("No CSV found inside this ZIP.");csvText=await entry.async("string");
+   if(!window.JSZip)throw new Error("ZIP reader library is unavailable. Check your internet connection, or extract the correct F&O Bhavcopy CSV and upload it directly.");
+   const root=await JSZip.loadAsync(file),queue=[root];let matched=null,checked=[];
+   while(queue.length&&!matched){
+     const archive=queue.shift();
+     for(const entry of Object.values(archive.files)){
+       if(entry.dir)continue;
+       const lower=entry.name.toLowerCase();
+       if(lower.endsWith(".zip")){
+         try{queue.push(await JSZip.loadAsync(await entry.async("uint8array")));}catch(e){}
+       }else if(lower.endsWith(".csv")){
+         const candidate=await entry.async("string");
+         const first=parseCSV(candidate)[0]||[];
+         const heads=first.map(x=>normHead(x).replace(/\s+/g,""));
+         checked.push(entry.name);
+         if(["tckrsymb","fininstrmtp","xprydt","clspric","prvsclsgpric","opnintrst","chnginopnintrst"].every(x=>heads.includes(x))){
+           matched={name:entry.name,text:candidate};break;
+         }
+       }
+     }
+   }
+   if(!matched)throw new Error("This ZIP does not contain the NSE F&O derivatives Bhavcopy required for futures price + OI. I checked its CSV files (including nested ZIPs): "+checked.slice(0,5).join(", ")+". The uploaded Reports-Daily-Multiple bundle contains CM/security reports, not the F&O contract bhavcopy. Please upload the NSE F&O Bhavcopy ZIP/CSV.");
+   csvText=matched.text;label=matched.name;
  }else csvText=await file.text();
  const rows=parseCSV(csvText);if(rows.length<2)throw new Error("Bhavcopy has no data rows.");
  const h=rows[0].map(x=>normHead(x).replace(/\s+/g,"")),idx=n=>h.indexOf(n);
@@ -948,69 +1224,117 @@ function oiChangeLabel(a,b){
 }
 // OI momentum is a change in the daily OI-spurt rate, not price direction.
 // A +/-1 percentage-point band is treated as stable to avoid over-reading tiny changes.
-function oiMomentum(delta){
- if(delta===null)return "Baseline unavailable";
- if(delta>1)return "Accelerating OI";
- if(delta< -1)return "Decelerating OI";
- return "Stable OI";
+let preMarketSnapshot=new Map();
+let hotnessRows=[];
+let discoveredNewsSymbols=new Set(), discoveredResultSymbols=new Set();
+function parsePreMarketNumber(v){
+ const s=String(v??"").replace(/,/g,"").replace(/%/g,"").trim();
+ if(!s||s==="-"||s==="—")return null;
+ const n=Number(s);return Number.isFinite(n)?n:null;
 }
-let oiSort={col:0,dir:1};
-function sortOITable(col){
- if(oiSort.col===col)oiSort.dir*=-1;else{oiSort.col=col;oiSort.dir=(col===0?1:-1);}
- renderOI();
-}
-function oiSortValue(x,col){
- const sentimentRank={"Long buildup":1,"Short covering":2,"Short buildup":3,"Long unwinding":4,"Mixed / Flat":5,"—":9};
- const changeRank={"Direction reversal":1,"Sentiment changed":2,"Unchanged":3,"—":9};
- if(col===0)return x.symbol;
- if(col===1)return x.latest.price;
- if(col===2)return x.latest.oi;
- if(col===3)return x.delta;
- if(col===4){const m=oiMomentum(x.delta);return m==="Accelerating OI"?1:m==="Stable OI"?2:m==="Decelerating OI"?3:9;}
- if(col===5)return sentimentRank[x.initial?.sentiment||"—"]??9;
- if(col===6)return sentimentRank[x.latest.sentiment]??9;
- if(col===7)return changeRank[oiChangeLabel(x.initial,x.latest)]??9;
- return "";
-}
-function renderOI(){
- const symbols=Object.keys(oiLatest?.rows||{});
- const rows=symbols.map(s=>({symbol:s,initial:oiInitial?.rows?.[s]||null,previous:oiPrevious?.rows?.[s]||null,latest:oiLatest.rows[s]}));
- const enriched=rows.map(x=>({...x,delta:x.initial?(x.latest.oi-x.initial.oi):null}));
- const changed=enriched.filter(x=>x.previous&&x.latest.sentiment!==x.previous.sentiment).length;
- const momentum=enriched.map(x=>oiMomentum(x.delta));
- $("oiMatched").textContent=rows.length||"—";
- const hasPriceDirection=rows.some(x=>x.latest.price!==null);
- $("oiLong").textContent=hasPriceDirection?rows.filter(x=>x.latest.sentiment==="Long buildup").length:"N/A";
- $("oiShort").textContent=hasPriceDirection?rows.filter(x=>x.latest.sentiment==="Short buildup").length:"N/A";
- $("oiChanged").textContent=changed;
- $("oiAccel").textContent=momentum.filter(x=>x==="Accelerating OI").length;
- $("oiDecel").textContent=momentum.filter(x=>x==="Decelerating OI").length;
- $("oiStable").textContent=momentum.filter(x=>x==="Stable OI").length;
- const body=$("oiRows");body.innerHTML="";
- if(!rows.length){body.innerHTML='<tr><td colspan="8">No F&amp;O Bhavcopy uploaded.</td></tr>';return}
- enriched.sort((a,b)=>{
-  const av=oiSortValue(a,oiSort.col),bv=oiSortValue(b,oiSort.col);
-  if(av===null||av===undefined)return 1;if(bv===null||bv===undefined)return -1;
-  return (typeof av==="string"?av.localeCompare(bv):av-bv)*oiSort.dir;
- }).forEach(x=>{
-  const tr=document.createElement("tr");
-  const vals=[x.symbol,x.latest.price===null?"—":x.latest.price.toFixed(2)+"%",(x.latest.oi>0?"+":"")+x.latest.oi.toFixed(2)+"%",x.delta===null?"—":(x.delta>0?"+":"")+x.delta.toFixed(2)+" pp",oiMomentum(x.delta),x.initial?.sentiment||"—",x.latest.sentiment,oiChangeLabel(x.initial,x.latest)];
-  vals.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;
-   if(i===1||i===2||i===3){const n=parseFloat(String(v).replace("%","").replace("pp",""));if(Number.isFinite(n)&&n>0)td.classList.add("value-positive");else if(Number.isFinite(n)&&n<0)td.classList.add("value-negative");}
-   if(i===4){td.classList.add("oi-momentum",v==="Accelerating OI"?"momentum-up":v==="Decelerating OI"?"momentum-down":"momentum-flat");}
-   if(i===5||i===6){const dir=oiDirection(v);td.classList.add("oi-sentiment",dir==="Bullish"?"sentiment-bull":dir==="Bearish"?"sentiment-bear":"sentiment-neutral");}
-   if(i===7)td.classList.add("oi-change-label",v==="Direction reversal"?"change-reversal":v==="Unchanged"?"change-steady":"change-updated");
-   tr.append(td)});
-  body.append(tr);
- });
- $("oiStatus").textContent=`Latest Bhavcopy: ${oiLatest.label} · expiry ${oiLatest.expiry||"—"} · ${rows.length} futures · futures price + OI positioning · momentum compares latest daily OI-change rate with initial; stable band is ±1.00 pp. Futures OI % = change in OI divided by previous OI; price % = futures close versus previous close. Compare matching expiry across sessions. OI labels are context, not standalone signals.`;
+function renderHotness(){
+ const top=[...preMarketSnapshot.values()].filter(v=>v.change!==null&&v.change!==0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,10);
+ const gainers=top.filter(v=>v.change>0),losers=top.filter(v=>v.change<0);
+ const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ setText("pmTopCount",preMarketSnapshot.size?top.length:"—");setText("pmTopGainers",preMarketSnapshot.size?gainers.length:"—");setText("pmTopLosers",preMarketSnapshot.size?losers.length:"—");
+ const focus=!preMarketSnapshot.size?"Awaiting data":gainers.length>losers.length?"Bullish":losers.length>gainers.length?"Bearish":"Balanced";
+ setText("marketFocus",focus);
+ const newsSet=new Set([...mentionedSymbols($("news")?.value),...discoveredNewsSymbols]);
+ const resultSet=new Set([...mentionedSymbols($("resultNotes")?.value),...discoveredResultSymbols]);
+ const topMap=new Map(top.map(v=>[v.symbol,v]));
+ const selected=data.filter(x=>bias(x)!=="Skip" || s7flags(x).length || dailyflags(x).length || (num(x["R2G Priority Score"])||0)>0);
+ const hot=selected.map(x=>{const side=bias(x);const catalyst=newsSet.has(x.Symbol)||resultSet.has(x.Symbol);const pm=topMap.get(x.Symbol);const match=pm&&(side==="Bullish"?pm.change>0:side==="Bearish"?pm.change<0:false);return {...x,_hotSide:side,_catalyst:catalyst,_topMover:pm,_super:!!(catalyst&&match)}});
+
+ hotnessRows=hot;
+ const pmList=$("pmTop10List"),matchList=$("pmSelectedList");
+ const renderMover=(v,matched)=>{
+  const d=document.createElement("div");d.className="pm-mover-row";
+  const left=document.createElement("div");left.className="pm-mover-left";
+  const sym=document.createElement("span");sym.className="pm-symbol";sym.textContent=v.symbol;left.append(sym);
+  if(matched){
+   const selection=document.createElement("div");selection.className="pm-selection-tags";
+   const setupNames=[];
+   const sf=s7flags(matched); if(sf.length)sf.forEach(name=>setupNames.push("S7 "+name));
+   const df=dailyflags(matched);
+   df.forEach(name=>setupNames.push(name==="RARE S9"?"S9 Rare":name));
+   if(!setupNames.length && bias(matched)!=="Skip")setupNames.push("AI "+bias(matched));
+   setupNames.forEach(name=>{const tag=document.createElement("span");tag.className="pm-selection-tag";tag.textContent=name;selection.append(tag);});
+   if(setupNames.length)left.append(selection);
+  }
+  const right=document.createElement("div");right.className="pm-meta";right.textContent=(v.change>0?"+":"")+Number(v.change).toFixed(2)+"% · "+(v.change>0?"Gainer":"Loser");
+  d.append(left,right);return d;
+ };
+ if(pmList){pmList.innerHTML="";if(!preMarketSnapshot.size){pmList.textContent="Upload Pre-Market CSV to view the top movers.";}else if(!top.length){pmList.textContent="No non-zero percentage movers found.";}else top.forEach(v=>pmList.append(renderMover(v,hot.find(x=>x.Symbol===v.symbol)||null)));}
+ const matchedRows=top.map(v=>({v,x:hot.find(x=>x.Symbol===v.symbol)})).filter(z=>z.x);
+ if(matchList){matchList.innerHTML="";if(!preMarketSnapshot.size){matchList.textContent="Upload Pre-Market CSV to see matching selections.";}else if(!data.length){matchList.textContent="Upload scanner CSVs to identify your selected stocks.";}else if(!matchedRows.length){matchList.textContent="No selected stocks appear in the combined Pre-Market Top 10.";}else matchedRows.forEach(z=>matchList.append(renderMover(z.v,z.x)));}
+
+ const renderList=(id,side)=>{const el=$(id);if(!el)return;const rows=hot.filter(x=>x._super&&x._hotSide===side).sort((a,b)=>points(b)-points(a));el.innerHTML="";if(!rows.length){el.textContent="No confirmed Super Hot stocks yet.";return}rows.slice(0,10).forEach(x=>{const d=document.createElement("div");d.className="stock";const why=[s7flags(x).length?"S7 "+s7flags(x).join("/"):"",dailyflags(x).join("/"),bias(x),newsSet.has(x.Symbol)?"News":"",resultSet.has(x.Symbol)?"Results":"",x._topMover?`Pre-Market ${x._topMover.change>0?"Gainer":"Loser"} ${x._topMover.change.toFixed(2)}%`:""] .filter(Boolean).join(" · ");d.innerHTML=`<div class="rank">🔥</div><div><div class="symbol"></div><div class="detail"></div></div><div class="score">${points(x)}</div>`;d.querySelector(".symbol").textContent=x.Symbol;d.querySelector(".detail").textContent=why;el.append(d)})};
+ const renderHotList=(id,side)=>{const el=$(id);if(!el)return;const rows=hot.filter(x=>x._catalyst&&x._hotSide===side).sort((a,b)=>Number(b._super)-Number(a._super)||points(b)-points(a));el.innerHTML="";if(!rows.length){el.textContent="No News / Results-confirmed selections yet.";return}rows.slice(0,10).forEach(x=>{const d=document.createElement("div");d.className="stock";const reasons=[s7flags(x).length?"S7 "+s7flags(x).join("/"):"",dailyflags(x).join("/"),bias(x),newsSet.has(x.Symbol)?"News":"",resultSet.has(x.Symbol)?"Results":""].filter(Boolean).join(" · ");d.innerHTML=`<div class="rank">☀️</div><div><div class="symbol"></div><div class="detail"></div></div><div class="score">${points(x)}</div>`;d.querySelector(".symbol").textContent=x.Symbol;d.querySelector(".detail").textContent=reasons;el.append(d)})};
+ renderHotList("hotBull","Bullish");renderHotList("hotBear","Bearish");renderList("superHotBull","Bullish");renderList("superHotBear","Bearish");
 }
 
+function getCopyRows(listId){
+ if(listId==="bullTop")return ranked("Bullish");
+ if(listId==="bearTop")return ranked("Bearish");
+ if(listId==="hotBull")return hotnessRows.filter(x=>x._catalyst&&x._hotSide==="Bullish").sort((a,b)=>Number(b._super)-Number(a._super)||points(b)-points(a));
+ if(listId==="hotBear")return hotnessRows.filter(x=>x._catalyst&&x._hotSide==="Bearish").sort((a,b)=>Number(b._super)-Number(a._super)||points(b)-points(a));
+ if(listId==="superHotBull")return hotnessRows.filter(x=>x._super&&x._hotSide==="Bullish").sort((a,b)=>points(b)-points(a));
+ if(listId==="superHotBear")return hotnessRows.filter(x=>x._super&&x._hotSide==="Bearish").sort((a,b)=>points(b)-points(a));
+ if(listId==="pmTop10")return [...preMarketSnapshot.values()].filter(v=>v.change!==null&&v.change!==0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,10).map(v=>({Symbol:v.symbol}));
+ if(listId==="pmSelected"){const top=[...preMarketSnapshot.values()].filter(v=>v.change!==null&&v.change!==0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,10);const symbols=new Set(top.map(v=>v.symbol));return hotnessRows.filter(x=>symbols.has(x.Symbol)).sort((a,b)=>points(b)-points(a));}
+ return [];
+}
+async function copyWatchlist(listId,button){
+ const count=Number($(listId+"CopyCount")?.value||10);
+ const symbols=getCopyRows(listId).slice(0,count).map(x=>String(x.Symbol||"").trim().toUpperCase()).filter(Boolean);
+ if(!symbols.length){$("status").textContent="No stocks available to copy in this list.";return}
+ const text=symbols.join(",");
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+  else{
+   const box=document.createElement("textarea");box.value=text;box.style.position="fixed";box.style.opacity="0";document.body.append(box);box.select();
+   const ok=document.execCommand("copy");box.remove();if(!ok)throw new Error("Clipboard copy was blocked.");
+  }
+  const old=button.textContent;button.textContent=`Copied ${symbols.length}`;$("status").textContent=`Copied ${symbols.length} symbols: ${text}`;
+  setTimeout(()=>button.textContent=old,1600);
+ }catch(err){$("status").textContent="Copy failed. Please allow clipboard access and try again.";}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy-list]");if(b)copyWatchlist(b.dataset.copyList,b);});
+
+async function uploadPreMarket(file){
+ const status=$("preMarketState");
+ try{
+  const rows=parseCSV(await file.text());
+  if(rows.length<2)throw new Error("Pre-Market CSV has no data rows.");
+  const heads=rows.shift().map(x=>String(x||"").replace(/^\uFEFF/,"").trim());
+  const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const find=names=>heads.findIndex(h=>names.some(n=>norm(h)===norm(n)));
+  const si=find(["SYMBOL","Symbol","Underlying"]);
+  const pi=find(["%CHANGE","% Change","Change %"]);
+  const priceI=find(["INDICATIVE EQUILIBRIUM PRICE","FINAL PRICE","Indicative Price"]);
+  const qtyI=find(["INDICATIVE EQUILIBRIUM QUANTITY","FINAL VOLUME","Indicative Quantity"]);
+  if(si<0)throw new Error("Could not find SYMBOL column in this pre-market file.");
+  if(pi<0&&priceI<0)throw new Error("Could not find %CHANGE or indicative price column.");
+  const map=new Map();
+  rows.forEach(r=>{
+   const symbol=String(r[si]||"").trim().toUpperCase();if(!symbol)return;
+   const change=pi>=0?parsePreMarketNumber(r[pi]):null;
+   const price=priceI>=0?parsePreMarketNumber(r[priceI]):null;
+   const qty=qtyI>=0?parsePreMarketNumber(r[qtyI]):null;
+   map.set(symbol,{symbol,change,price,qty,direction:change===null?"Indicative":change>0?"Gainer":change<0?"Loser":"Flat"});
+  });
+  if(!map.size)throw new Error("No valid symbols found in the Pre-Market CSV.");
+  preMarketSnapshot=map;
+  $("preMarketState").textContent=`✓ Loaded · ${map.size} symbols`;
+  $("status").textContent=`Pre-Market CSV loaded · ${map.size} symbols matched by Symbol.`;
+  renderConfluence();renderHotness();
+ }catch(e){status.textContent="Pre-Market upload error: "+e.message;}
+}
 async function uploadOISnapshot(file,kind){
  try{
    const snap=await oiParseSnapshot(file,file.name);
-   if(kind==="initial"){oiInitial=snap;if(!oiLatest)oiLatest=snap;oiPrevious=null;$("oiInitialState").textContent=`✓ ${Object.keys(snap.rows).length} futures · expiry ${snap.expiry} · ${file.name}`;}
-   else{if(!oiInitial)oiInitial=oiLatest||snap;oiPrevious=oiLatest||oiInitial;oiLatest=snap;$("oiLatestState").textContent=`✓ ${Object.keys(snap.rows).length} futures · expiry ${snap.expiry} · ${file.name}`;}
+   oiInitial=null;oiPrevious=null;oiLatest=snap;
+   $("oiLatestState").textContent=`✓ ${Object.keys(snap.rows).length} stock futures · expiry ${snap.expiry} · ${file.name}`;
    renderOI();renderConfluence();$("status").textContent=`F&O Bhavcopy uploaded · ${snap.expiry} futures contract · price + OI classification ready.`;
  }catch(e){$("oiStatus").textContent="Bhavcopy upload error: "+e.message;}
 }
@@ -1038,23 +1362,18 @@ function addCustomFilterRow(){
  const host=$("customFilterRows");if(!host)return;
  const fields=availableFilterFields();const rowId="customFilter"+(++customFilterRowCount);
  const row=document.createElement("div");row.className="filter-row";row.dataset.filterId=rowId;
- row.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0";
- const field=document.createElement("select");field.className="custom-filter-field";field.style.minWidth="260px";field.setAttribute("aria-label","Filter field");
+ row.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0";
+ const field=document.createElement("select");field.className="custom-filter-field";field.style.minWidth="360px";field.setAttribute("aria-label","Select signal");
  if(!fields.length){const o=document.createElement("option");o.value="";o.textContent="Upload screener CSV first";field.append(o);}
  fields.forEach(item=>{const o=document.createElement("option");o.value=item.key;o.textContent=item.label;field.append(o);});
- const op=document.createElement("select");op.className="custom-filter-op";op.setAttribute("aria-label","Condition");
- [["eq","Equals"],["neq","Does not equal"],["gte","Greater than or equal"],["lte","Less than or equal"],["contains","Contains text"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;op.append(o);});
- const val=document.createElement("input");val.className="custom-filter-value";val.placeholder="Value (e.g. 1, A+, Bullish)";val.style.maxWidth="210px";val.setAttribute("aria-label","Filter value");
  const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.className="";
  remove.onclick=()=>{
    row.remove();
-   // Removing a visible condition must never leave its previously applied
-   // filter silently active in the table/watchlist.
    activeSourceFilters=[];
-   $("dataFilterStatus").textContent="Condition removed. Click Apply filters to apply the remaining rows.";
+   $("dataFilterStatus").textContent="Condition removed. Click Apply filters to apply the remaining selections.";
    renderConfluence();
  };
- row.append(field,op,val,remove);host.append(row);
+ row.append(field,remove);host.append(row);
 }
 function refreshCustomFilterOptions(){
  const fields=availableFilterFields();
@@ -1063,10 +1382,6 @@ function refreshCustomFilterOptions(){
    fields.forEach(item=>{const o=document.createElement("option");o.value=item.key;o.textContent=item.label;select.append(o);});
    if(fields.some(item=>item.key===prior))select.value=prior;
  });
-}
-function filterNumeric(value){
- const s=String(value??"").trim().replace(/,/g,"");if(!s)return null;
- const m=s.match(/-?\\d+(?:\\.\\d+)?/);return m?Number(m[0]):null;
 }
 function filterRowValue(row,key){
  if(Object.prototype.hasOwnProperty.call(row,key))return row[key];
@@ -1079,29 +1394,28 @@ function customConditionMatches(row,condition,context){
  if(condition.source==="virtual"){
    if(condition.field==="News")raw=context.newsSet.has(row.Symbol)?"1":"0";
    else if(condition.field==="Results")raw=context.resultSet.has(row.Symbol)?"1":"0";
-   else raw=context.pmGainers.has(row.Symbol)?"Gainer":context.pmLoosers.has(row.Symbol)?"Loser":"None";
+   else raw=context.pmGainers.has(row.Symbol)?"1":context.pmLoosers.has(row.Symbol)?"1":"0";
  }else{
    const sourceRow=uploadedSources[condition.source]?.get(row.Symbol)||{};
    raw=filterRowValue(sourceRow,condition.field);
  }
- const text=String(raw??"").trim(),target=condition.value,n=filterNumeric(raw),tn=filterNumeric(target);
- if(condition.op==="contains")return text.toLowerCase().includes(target.toLowerCase());
- if(condition.op==="eq")return n!==null&&tn!==null?n===tn:text.toLowerCase()===target.toLowerCase();
- if(condition.op==="neq")return n!==null&&tn!==null?n!==tn:text.toLowerCase()!==target.toLowerCase();
- if(condition.op==="gte")return n!==null&&tn!==null&&n>=tn;
- if(condition.op==="lte")return n!==null&&tn!==null&&n<=tn;
- return false;
+ const text=String(raw??"").trim();
+ if(!text)return false;
+ const normalized=text.toLowerCase();
+ if(["0","false","no","n","none","null","na","n/a","—","-","skip","mixed","flat"].includes(normalized))return false;
+ const numeric=Number(text.replace(/,/g,""));
+ if(Number.isFinite(numeric))return numeric!==0;
+ return true;
 }
 $("addCustomFilter").onclick=addCustomFilterRow;
 $("applyCustomFilters").onclick=()=>{
  const fields=availableFilterFields(),conditions=[];
  for(const row of $("customFilterRows").querySelectorAll(".filter-row")){
-   const key=row.querySelector(".custom-filter-field")?.value||"",value=row.querySelector(".custom-filter-value")?.value.trim()||"";
-   if(!key&&!value)continue;
-   if(!key||!value){$("dataFilterStatus").textContent="Complete or remove each condition row.";return;}
-   const item=fields.find(x=>x.key===key);if(item)conditions.push({...item,op:row.querySelector(".custom-filter-op").value,value});
+   const key=row.querySelector(".custom-filter-field")?.value||"";
+   if(!key)continue;
+   const item=fields.find(x=>x.key===key);if(item)conditions.push({...item});
  }
- if(!conditions.length){$("dataFilterStatus").textContent="Add at least one condition.";return;}
+ if(!conditions.length){$("dataFilterStatus").textContent="Select at least one signal condition.";return;}
  activeSourceFilters=conditions;masterMode="all";if($("filter"))$("filter").value="all";renderConfluence();
 };
 $("clearCustomFilters").onclick=()=>{
@@ -1117,15 +1431,21 @@ function applyDataFieldFilters(rows,context){
 }
 function renderConfluence(){
   const body=$("confluenceRows"); if(!body)return;
-  const newsSet=mentionedSymbols($("news")?.value), resultSet=mentionedSymbols($("resultNotes")?.value), pmGainers=mentionedSymbols($("pmGainers")?.value), pmLoosers=mentionedSymbols($("pmLoosers")?.value);
+  const newsSet=mentionedSymbols($("news")?.value), resultSet=mentionedSymbols($("resultNotes")?.value), pmGainers=new Set([...mentionedSymbols($("pmGainers")?.value),...[...preMarketSnapshot].filter(([s,v])=>v.direction==="Gainer").map(([s])=>s)]), pmLoosers=new Set([...mentionedSymbols($("pmLoosers")?.value),...[...preMarketSnapshot].filter(([s,v])=>v.direction==="Loser").map(([s])=>s)]);
   const search=String($("search")?.value||"").trim().toLowerCase();
   const filter=$("filter")?.value||"all";
   let arr=data.map(x=>{
     const sf=s7flags(x), df=dailyflags(x);
-    const r=(num(x["R2G Priority Score"])||0)>0||sf.length>0;
-    const a=bias(x)!=="Skip", t=df.length>0;
+    // Source-level confluence: count a source only when its own uploaded
+    // screener reports a qualifying signal for this symbol.
+    const r=sf.length>0 || (num(x["R2G Priority Score"])||0)>0 ||
+      ["S7 A+","S7 Ulta-Pulta","S7"].some(k=>yes(x[k]));
+    const t=df.length>0 || ["ATC","LTC","MTC","S9 REGULAR","RARE S9","S9 ALL","BRAHMOS (Recent)"].some(k=>yes(x[k]));
+    const a=bias(x)!=="Skip";
     const overlap=[r,a,t].filter(Boolean).length;
-    return {...x,_c:overlap,_r:r,_a:a,_t:t,_news:newsSet.has(x.Symbol),_results:resultSet.has(x.Symbol),_pm:pmGainers.has(x.Symbol)?"Gainer":pmLoosers.has(x.Symbol)?"Looser":"—",_oi:oiLatest?.rows?.[x.Symbol]||null,_oiInitial:oiInitial?.rows?.[x.Symbol]||null,_oiPrevious:oiPrevious?.rows?.[x.Symbol]||null,_score:points(x)};
+    const setupCount=sf.length+df.length+(a?1:0);
+    const aiScore=num(x["AI Rank Score"]) ?? num(x["Daily Bull Score"]) ?? num(x["Daily Bear Score"]) ?? 0;
+    return {...x,_c:overlap,_setupCount:setupCount,_r:r,_a:a,_t:t,_aiScore:aiScore,_news:newsSet.has(x.Symbol),_results:resultSet.has(x.Symbol),_pm:preMarketSnapshot.has(x.Symbol)?`${preMarketSnapshot.get(x.Symbol).direction}${preMarketSnapshot.get(x.Symbol).change===null?"":` · ${preMarketSnapshot.get(x.Symbol).change.toFixed(2)}%`}`:pmGainers.has(x.Symbol)?"Gainer":pmLoosers.has(x.Symbol)?"Loser":"—",_oi:oiLatest?.rows?.[x.Symbol]||null,_oiInitial:oiInitial?.rows?.[x.Symbol]||null,_oiPrevious:oiPrevious?.rows?.[x.Symbol]||null,_score:points(x)};
   });
   if(search) arr=arr.filter(x=>String(x.Symbol+" "+(x.Description||"")).toLowerCase().includes(search));
   const mode=masterMode!=="all"?masterMode:filter;
@@ -1133,7 +1453,7 @@ function renderConfluence(){
   else if(mode==="results")arr=arr.filter(x=>x._results);
   else if(mode==="newsresults")arr=arr.filter(x=>x._news||x._results);
   else if(mode==="pmgainers")arr=arr.filter(x=>x._pm==="Gainer");
-  else if(mode==="pmloosers")arr=arr.filter(x=>x._pm==="Looser");
+  else if(mode==="pmloosers")arr=arr.filter(x=>x._pm.startsWith("Loser"));
   else if(mode==="bullshort")arr=arr.filter(x=>bias(x)==="Bullish").sort((a,b)=>b._score-a._score).slice(0,10);
   else if(mode==="bearshort")arr=arr.filter(x=>bias(x)==="Bearish").sort((a,b)=>b._score-a._score).slice(0,10);
   else if(mode==="bullish")arr=arr.filter(x=>bias(x)==="Bullish");
@@ -1142,9 +1462,6 @@ function renderConfluence(){
   else if(mode==="overlap")arr=arr.filter(x=>x._c===3);
   else if(["ATC","LTC","MTC","TC","S9","RARE S9","BRAHMOS"].includes(mode))arr=arr.filter(x=>dailyflags(x).includes(mode));
   else if(mode==="S7")arr=arr.filter(x=>s7flags(x).length>0);
-  else if(mode==="oiBull")arr=arr.filter(x=>x._oi&&oiDirection(x._oi.sentiment)==="Bullish");
-  else if(mode==="oiBear")arr=arr.filter(x=>x._oi&&oiDirection(x._oi.sentiment)==="Bearish");
-  else if(mode==="oiChanged")arr=arr.filter(x=>x._oiPrevious&&x._oi&&x._oi.sentiment!==x._oiPrevious.sentiment);
   if(activeSourceFilters.length){
     arr=applyDataFieldFilters(arr,{newsSet,resultSet,pmGainers,pmLoosers});
     const status=$("dataFilterStatus");
@@ -1155,6 +1472,7 @@ function renderConfluence(){
   const compareNumber=(a,b)=>((Number.isFinite(a)?a:-Infinity)-(Number.isFinite(b)?b:-Infinity));
   const sortValue=(x,key)=>{
     if(key==="rank"||key==="overlap")return x._c;
+    if(key==="setups")return x._setupCount;
     if(key==="symbol")return x.Symbol;
     if(key==="r2g"){
       const priority=num(x["R2G Priority Score"]);
@@ -1177,8 +1495,7 @@ function renderConfluence(){
     if(key==="tc")return dailyflags(x).length;
     if(key==="news")return x._news?1:0;
     if(key==="results")return x._results?1:0;
-    if(key==="premarket")return x._pm==="Gainer"?2:x._pm==="Looser"?1:0;
-    if(key==="oi")return x._oi?.oi??-1;
+    if(key==="premarket")return x._pm==="Gainer"?2:x._pm.startsWith("Loser")?1:0;
     if(key==="direction")return bias(x)==="Bullish"?2:bias(x)==="Bearish"?1:0;
     if(key==="score")return x._score??0;
     return x._score??0;
@@ -1195,6 +1512,18 @@ function renderConfluence(){
     if(v===0 && key!=="symbol")v=compareText(a.Symbol,b.Symbol);
     return headerSort.dir==="asc"?v:-v;
   });
+  if(masterMode==="maxconfluence"){
+    const r2gStrength=x=>num(x["R2G Priority Score"])??num(x["R2G S7 Class Code"])??0;
+    const aiStrength=x=>Math.max(num(x["AI Rank Score"])??0,num(x["Daily Bull Score"])??0,num(x["Daily Bear Score"])??0);
+    arr.sort((a,b)=>
+      (b._setupCount-a._setupCount) ||
+      (b._c-a._c) ||
+      (r2gStrength(b)-r2gStrength(a)) ||
+      (aiStrength(b)-aiStrength(a)) ||
+      (points(b)-points(a)) ||
+      String(a.Symbol||"").localeCompare(String(b.Symbol||""))
+    );
+  }
   document.querySelectorAll('th[data-sort]').forEach(th=>{
     th.classList.toggle("active-sort",th.dataset.sort===headerSort.key);
     const label=th.textContent.replace(/[↕↑↓]/g,"").trim();
@@ -1211,20 +1540,21 @@ function renderConfluence(){
     const r2g=[...(num(x["R2G Priority Score"])>0?["R2G "+x["R2G Priority Score"]]:[]),...(num(x["R2G S7 Class Code"])>0?["Class "+x["R2G S7 Class Code"]]:[]),...s7flags(x),...(yes(x["S7 A+"])?["A+"]:[]),...(yes(x["S7 Ulta-Pulta"])?["Ulta-Pulta"]:[])].filter((v,i,a)=>a.indexOf(v)===i).join(" / ")||"—";
     const ai=bias(x)==="Skip"?"Skip":bias(x)+" · "+(bias(x)==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"]);
     const tc=dailyflags(x).join(" / ")||"—";
-    const oiText=x._oi?x._oi.sentiment+" · "+x._oi.oi.toFixed(1)+"%":"—";
-    const vals=[i+1,x.Symbol,r2g,ai,tc,x._news?"Yes":"—",x._results?"Yes":"—",x._pm,oiText,x._c+" / 3",bias(x),x._score];
+    const vals=[i+1,x.Symbol,r2g,ai,tc,x._news?"Yes":"—",x._results?"Yes":"—",x._pm,x._setupCount,x._c+" / 3",bias(x),x._score];
     vals.forEach((v,j)=>{
       const td=document.createElement("td");td.textContent=v;
       if(j===5&&x._news)td.style.color="var(--gold)";
       if(j===6&&x._results)td.style.color="var(--gold)";
       if(j===7&&x._pm!=="—")td.style.color=x._pm==="Gainer"?"var(--green)":"var(--red)";
-      if(j===8){td.style.fontWeight="700";td.style.color=x._c===3?"var(--green)":"var(--gold)"}
-      if(j===9)td.style.color=bias(x)==="Bullish"?"var(--green)":bias(x)==="Bearish"?"var(--red)":"var(--muted)";
+      if(j===9){td.style.fontWeight="800";td.style.color=x._setupCount>=4?"var(--green)":x._setupCount>=2?"var(--gold)":"var(--muted)"}
+      if(j===10){td.style.fontWeight="700";td.style.color=x._c===3?"var(--green)":"var(--gold)"}
+      if(j===11)td.style.color=bias(x)==="Bullish"?"var(--green)":bias(x)==="Bearish"?"var(--red)":"var(--muted)";
       tr.append(td);
     });
     body.append(tr);
   });
   $("count").textContent=`Showing ${arr.length} of ${data.length} stocks`;
+  renderHotness();
 }
 
 
@@ -1267,10 +1597,13 @@ function render(){
 }
 
 function safeLink(url){try{let u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
-function renderNews(rows){let body=$("newsRows");body.innerHTML="";if(!rows.length){body.innerHTML='<tr><td colspan="6">No F&amp;O news matches extracted from this source.</td></tr>';return}rows.forEach(x=>{let tr=document.createElement("tr");[x.symbol,x.company,x.headline,x.source,x.match_status].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});let td=document.createElement("td"),u=safeLink(x.url);if(u){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Open article";td.append(a)}else td.textContent="—";tr.append(td);body.append(tr)})}
-function renderResults(rows){let body=$("resultsRows");body.innerHTML="";if(!rows.length){body.innerHTML='<tr><td colspan="6">No verified F&amp;O result matches extracted. Check source accessibility or format.</td></tr>';return}rows.forEach(x=>{let tr=document.createElement("tr");[x.symbol,x.company,x.result_date,x.event||"Earnings result",x.match_status].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});let td=document.createElement("td"),u=safeLink(x.source_url);if(u){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Calendar source";td.append(a)}else td.textContent="—";tr.append(td);body.append(tr)})}
-async function fetchSource(kind){let input=$(kind+"Url"),status=$(kind+"Status"),button=$(kind==="news"?"fetchNews":"fetchResults"),url=input.value.trim();if(!url){status.textContent="Please paste a source URL first.";return}let valid=safeLink(url);if(!valid){status.textContent="Enter a valid http/https URL.";return}button.disabled=true;status.textContent="Sending URL to online source service…";try{let res=await fetch(`/api/discover/${kind}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:valid})});let result=await res.json();if(!res.ok)throw new Error(result.detail||"Source could not be processed");if(kind==="news")renderNews(result.matches||[]);else renderResults(result.matches||[]);status.textContent=result.message||`Source checked. ${(result.matches||[]).length} F&O matches.`}catch(e){status.textContent=`Automatic retrieval unavailable: ${e.message}. The deployed backend needs a compatible source adapter; no dates or matches have been invented.`}finally{button.disabled=false}}
+function renderNews(rows){discoveredNewsSymbols=new Set((rows||[]).map(x=>String(x.symbol||"").trim().toUpperCase()).filter(Boolean));let body=$("newsRows");body.innerHTML="";if(!rows.length){body.innerHTML='<tr><td colspan="6">No F&amp;O news matches extracted from this source.</td></tr>';return}rows.forEach(x=>{let tr=document.createElement("tr");[x.symbol,x.company,x.headline,x.source,x.match_status].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});let td=document.createElement("td"),u=safeLink(x.url);if(u){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Open article";td.append(a)}else td.textContent="—";tr.append(td);body.append(tr)})}
+function renderResults(rows){discoveredResultSymbols=new Set((rows||[]).map(x=>String(x.symbol||"").trim().toUpperCase()).filter(Boolean));let body=$("resultsRows");body.innerHTML="";if(!rows.length){body.innerHTML='<tr><td colspan="6">No verified F&amp;O result matches extracted. Check source accessibility or format.</td></tr>';return}rows.forEach(x=>{let tr=document.createElement("tr");[x.symbol,x.company,x.result_date,x.event||"Earnings result",x.match_status].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.append(td)});let td=document.createElement("td"),u=safeLink(x.source_url);if(u){let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Calendar source";td.append(a)}else td.textContent="—";tr.append(td);body.append(tr)})}
+async function fetchSource(kind){let input=$(kind+"Url"),status=$(kind+"Status"),button=$(kind==="news"?"fetchNews":"fetchResults"),url=input.value.trim();if(!url){status.textContent="Please paste a source URL first.";return}let valid=safeLink(url);if(!valid){status.textContent="Enter a valid http/https URL.";return}button.disabled=true;status.textContent="Sending URL to online source service…";try{let res=await fetch(`/api/discover/${kind}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:valid})});let result=await res.json();if(!res.ok)throw new Error(result.detail||"Source could not be processed");if(kind==="news")renderNews(result.matches||[]);else renderResults(result.matches||[]);status.textContent=result.message||`Source checked. ${(result.matches||[]).length} F&O matches.`}catch(e){status.textContent=`Automatic retrieval unavailable: ${e.message}. This GitHub Pages dashboard needs a deployed news/results API service to fetch and match this link. No dates or matches have been invented.`}finally{button.disabled=false}}
 $("fetchNews").onclick=()=>fetchSource("news");$("fetchResults").onclick=()=>fetchSource("results");
+["news","resultNotes"].forEach(id=>$(id)?.addEventListener("input",()=>renderHotness()));
+setupSymbolSuggestions();
+setupWorkspaceSearch();
 const uploadedSources={r2g:new Map(),tc:new Map(),ai:new Map()};
 // Initialize the first custom filter row only after uploadedSources exists.
 addCustomFilterRow();
@@ -1321,7 +1654,7 @@ async function loadFile(file,kind){
   }
   data=[...merged.values()];
   refreshCustomFilterOptions();
-  $(kind+"State").textContent=`✓ Loaded ${file.name} · ${parsed.length} symbols`;
+  $(kind+"State").textContent=`✓ Loaded · ${parsed.length} symbols`;
   $("status").textContent=`${data.length} unique F&O symbols merged from uploaded screeners.`;
   render();
  }catch(err){
@@ -1329,7 +1662,29 @@ async function loadFile(file,kind){
   $("status").textContent=`${kind.toUpperCase()} upload failed: ${err.message}`;
  }
 }
-["r2g","tc","ai"].forEach(k=>$(k+"File").onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0],k)});
+function detectScreenerKind(text,fileName){
+ const parsed=parseCSV(text);const heads=(parsed[0]||[]).map(x=>String(x||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim());
+ const has=(terms)=>terms.some(t=>heads.some(h=>h===t||h.includes(t)));
+ const name=String(fileName||"").toLowerCase();
+ if(has(["daily selection","ai direction","ai rank score","daily bull score","daily bear score"])||name.includes("igcis")||name.includes("_ai"))return "ai";
+ if(has(["atc","rare s9","brahmos","ltc","mtc"])||name.includes("tc mc")||name.includes("tc-mc"))return "tc";
+ if(has(["s7 a+","s7 bob","r2g s7 class code","s7 red top","s7 green bottom"])||name.includes("r2g")||name.includes("s7"))return "r2g";
+ throw new Error("Could not identify this screener from its headers. Please select R2G/S7, TC-MC or IGCIS AI CSV.");
+}
+$("scannerFiles")?.addEventListener("change",async e=>{
+ const files=[...(e.target.files||[])];if(!files.length)return;
+ $("scannerFilesState").textContent=`Processing ${files.length} CSV file(s)…`;
+ const used=new Set(),errors=[];
+ for(const file of files){
+  try{
+   const kind=detectScreenerKind(await file.text(),file.name);
+   if(used.has(kind))throw new Error(`More than one ${kind.toUpperCase()} file selected. Select only the latest export for each screener.`);
+   used.add(kind);await loadFile(file,kind);
+  }catch(err){errors.push(`${file.name}: ${err.message}`);}
+ }
+ $("scannerFilesState").textContent=errors.length?`Processed ${used.size} screener(s). ${errors.join(" | ")}`:`✓ Processed ${used.size} screener CSV(s): ${[...used].map(x=>x.toUpperCase()).join(", ")} · ${data.length} unique symbols`;
+ e.target.value="";
+});
 function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 function download(name,content){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8;"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $("exportAll").onclick=()=>{if(!data.length){$("status").textContent="No scanner data to export.";return;}let headers=Object.keys(data[0]),stamp=new Date().toISOString().slice(0,10);download(`FNO_Combined_Scanner_Data_${stamp}.csv`,csv([headers,...data.map(x=>headers.map(h=>x[h]))]));$("status").textContent="Combined scanner CSV exported."};
@@ -1386,7 +1741,7 @@ function filteredExportRows(){
   ai:bias(x)==="Skip"?"Skip":bias(x)+" · "+(bias(x)==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"]),
   tc:dailyflags(x).join(" / ")||"—",
   news:x._news?"Yes":"—",results:x._results?"Yes":"—",pm:x._pm,
-  oi:x._oi?x._oi.sentiment+" · "+x._oi.oi.toFixed(1)+"%":"—",oiChange:oiChangeLabel(x._oiPrevious,x._oi),overlap:x._c+" / 3",direction:bias(x),score:x._score
+  overlap:x._c+" / 3",direction:bias(x),score:x._score
  }));
 }
 $("exportFilteredExcel").onclick=()=>{
@@ -1402,8 +1757,8 @@ $("exportFilteredExcel").onclick=()=>{
    ["Applied filters",title],
    ["Stocks exported",rows.length],
    [],
-   ["Rank","Symbol","R2G / S7 · 5m","AI Daily","TC-MC Daily","News","Results","Pre-Market","OI Sentiment","OI Change","Technical Overlap","Direction","Combined Score"],
-   ...rows.map(x=>[x.rank,x.symbol,x.r2g,x.ai,x.tc,x.news,x.results,x.pm,x.oi,x.oiChange,x.overlap,x.direction,x.score])
+   ["Rank","Symbol","R2G / S7 · 5m","AI Daily","TC-MC Daily","News","Results","Pre-Market","Technical Overlap","Direction","Combined Score"],
+   ...rows.map(x=>[x.rank,x.symbol,x.r2g,x.ai,x.tc,x.news,x.results,x.pm,x.overlap,x.direction,x.score])
   ];
   const ws=XLSX.utils.aoa_to_sheet(report);
   ws["!cols"]=[{wch:8},{wch:18},{wch:24},{wch:18},{wch:25},{wch:12},{wch:12},{wch:24},{wch:24},{wch:16},{wch:20},{wch:14},{wch:17}];
@@ -1446,7 +1801,7 @@ $("exportFilteredPdf").onclick=()=>{
    <td class="rank">${i+1}</td><td class="symbol">${esc(x.symbol)}</td>
    <td>${esc(x.r2g)}</td><td>${esc(x.ai)}</td><td>${esc(x.tc)}</td>
    <td class="center">${esc(x.news)}</td><td class="center">${esc(x.results)}</td>
-   <td>${esc(x.pm)}</td><td>${esc(x.oi)}</td><td>${esc(x.oiChange)}</td>
+   <td>${esc(x.pm)}</td>
    <td class="center">${esc(x.overlap)}</td>
    <td><span class="bias ${x.direction==="Bullish"?"bull":x.direction==="Bearish"?"bear":"neutral"}">${esc(x.direction)}</span></td>
    <td class="score">${esc(x.score)}</td>
@@ -1470,7 +1825,7 @@ $("exportFilteredPdf").onclick=()=>{
    .kpi span{display:block;font-size:7pt;color:#65788a;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.15pt;line-height:1.22}
    col.rank{width:3.5%} col.symbol{width:8%} col.r2g{width:8%} col.ai{width:8%} col.tc{width:10%}
-   col.news{width:4.5%} col.results{width:5%} col.pm{width:8%} col.oi{width:10%} col.oichange{width:7%}
+   col.news{width:5%} col.results{width:5%} col.pm{width:10%}
    col.overlap{width:6%} col.direction{width:8%} col.score{width:4%}
    thead{display:table-header-group}
    th{background:#284f70;color:#fff;text-align:left;font-size:6.8pt;letter-spacing:.25px;padding:7px 4px;border:1px solid #284f70;vertical-align:middle;overflow-wrap:anywhere}
@@ -1497,8 +1852,8 @@ $("exportFilteredPdf").onclick=()=>{
     <div class="kpi"><b style="color:#a83d55">${bear}</b><span>Bearish direction</span></div>
     <div class="kpi"><b>${neutral}</b><span>Neutral / skip</span></div>
    </section>
-   <table><colgroup><col class="rank"><col class="symbol"><col class="r2g"><col class="ai"><col class="tc"><col class="news"><col class="results"><col class="pm"><col class="oi"><col class="oichange"><col class="overlap"><col class="direction"><col class="score"></colgroup>
-    <thead><tr><th>Rank</th><th>Symbol</th><th>R2G / S7 · 5m</th><th>AI Daily</th><th>TC-MC Daily</th><th>News</th><th>Results</th><th>Pre-Market</th><th>OI Sentiment</th><th>OI Change</th><th>Overlap</th><th>Direction</th><th>Score</th></tr></thead>
+   <table><colgroup><col class="rank"><col class="symbol"><col class="r2g"><col class="ai"><col class="tc"><col class="news"><col class="results"><col class="pm"><col class="overlap"><col class="direction"><col class="score"></colgroup>
+    <thead><tr><th>Rank</th><th>Symbol</th><th>R2G / S7 · 5m</th><th>AI Daily</th><th>TC-MC Daily</th><th>News</th><th>Results</th><th>Pre-Market</th><th>Overlap</th><th>Direction</th><th>Score</th></tr></thead>
     <tbody>${body}</tbody>
    </table>
    <footer class="foot"><span>F&amp;O Tomorrow Focus · Adarsh Srivastava</span><span>Scanner bias is not an entry signal. Wait for completed 5-minute confirmation.</span></footer>
@@ -1517,7 +1872,7 @@ $("exportFocus").onclick=()=>{
  const xmlRows=[];
  const row=(cells,style="Body")=>`<Row ss:StyleID="${style}">${cells.map(v=>`<Cell><Data ss:Type="${typeof v==="number"&&Number.isFinite(v)?"Number":"String"}">${xmlEscape(v)}</Data></Cell>`).join("")}</Row>`;
  xmlRows.push(`<Row ss:StyleID="Title"><Cell ss:MergeAcross="12"><Data ss:Type="String">F&amp;O TODAY — WATCHLIST BRIEF</Data></Cell></Row>`);
- xmlRows.push(`<Row ss:StyleID="Subtitle"><Cell ss:MergeAcross="12"><Data ss:Type="String">24 DEC 2026 SCANNER SNAPSHOT | Daily AI + Daily TC-MC/S9 + 5-minute R2G/S7 | Watchlist bias only — wait for 5-minute confirmation after 09:20 IST</Data></Cell></Row>`);
+ xmlRows.push(`<Row ss:StyleID="Subtitle"><Cell ss:MergeAcross="12"><Data ss:Type="String">${new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase()} SCANNER SNAPSHOT | Daily AI + Daily TC-MC/S9 + 5-minute R2G/S7 | Watchlist bias only — wait for 5-minute confirmation after 09:20 IST</Data></Cell></Row>`);
  xmlRows.push("<Row/>");
  xmlRows.push(row(headers,"Header"));
  ["Bullish","Bearish"].forEach(side=>{
@@ -1541,10 +1896,48 @@ $("exportFocus").onclick=()=>{
  <Style ss:ID="BullAlt"><Interior ss:Color="#F3FAF7" ss:Pattern="Solid"/><Font ss:Size="10" ss:Color="#147454"/><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Color="#DCE5ED"/></Borders></Style>
  <Style ss:ID="Bear"><Interior ss:Color="#FBECEF" ss:Pattern="Solid"/><Font ss:Size="10" ss:Color="#A83D55"/><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Color="#DCE5ED"/></Borders></Style>
  <Style ss:ID="BearAlt"><Interior ss:Color="#FFF5F6" ss:Pattern="Solid"/><Font ss:Size="10" ss:Color="#A83D55"/><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Color="#DCE5ED"/></Borders></Style>
- <Style ss:ID="Footer"><Font ss:Size="9" ss:Color="#52677C" ss:Italic="1"/><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style>
+ <Style ss:ID="Footer"><Font ss:Size="9" ss:Color="#52677C" ss:Italic="1"/><Alignment ss:Vertical="Center" ss:WrapText="1"/>
+.copy-tools{display:flex;gap:7px;align-items:center;justify-content:flex-end;padding:7px 10px;background:rgba(0,0,0,.08)}
+.copy-tools select{width:auto;min-width:82px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:12px}
+.copy-tools button{padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel2,var(--panel));color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.copy-tools button:focus-visible,.copy-tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.copy-tools{justify-content:flex-start}.copy-tools button{flex:1}}
+
+.symbol-suggest{display:none;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.symbol-suggest.show{display:flex}
+.symbol-suggest .suggest-label{width:100%;font-size:11px;color:var(--muted)}
+.symbol-suggest button{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--panel2,var(--panel));color:var(--text);font:600 12px inherit;cursor:pointer}
+.symbol-suggest button:hover{border-color:var(--accent)}
+.symbol-suggest small{font-weight:400;color:var(--muted);margin-left:4px}
+
+.pm-mover-list{padding:8px 10px;display:flex;flex-direction:column;gap:0}
+.pm-mover-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.pm-mover-row:last-child{border-bottom:0}
+.pm-mover-row .pm-symbol{font-weight:800;color:var(--text)}
+.pm-mover-row .pm-meta{font-size:11px;color:var(--muted);text-align:right}
+.pm-tag{display:inline-block;border-radius:5px;padding:2px 6px;margin-left:5px;font-size:10px;font-weight:800;background:rgba(255,255,255,.08)}
+.pm-tag.match{color:var(--green)}.pm-tag.conflict{color:var(--red)}
+
+/* Clear visual separation for Pre-Market mover rows and selected matches */
+.pm-mover-list{padding:4px 12px 10px;display:flex;flex-direction:column;gap:0}
+.pm-mover-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.pm-mover-row:last-child{border-bottom:0}
+.pm-mover-left{display:flex;align-items:center;flex-wrap:wrap;gap:9px;min-width:0}
+.pm-mover-row .pm-symbol{font-weight:800;color:var(--text);letter-spacing:.2px}
+.pm-mover-row .pm-meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.pm-tag{display:inline-flex;align-items:center;border-radius:6px;padding:4px 8px;font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.3px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.pm-tag.match{color:#7ee7b4;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.42)}
+/* Symbol correction suggestions use a distinct amber highlight, separate from setup colours */
+.symbol-suggest{background:rgba(245,158,11,.10)!important;border:1px solid rgba(245,158,11,.55)!important;box-shadow:inset 3px 0 0 #f59e0b}
+.symbol-suggest .suggest-label{color:#fbbf24;font-weight:700}
+.symbol-suggest button{background:rgba(245,158,11,.13)!important;border:1px solid rgba(245,158,11,.48)!important;color:#ffdf9a!important}
+.symbol-suggest button:hover{background:rgba(245,158,11,.24)!important;border-color:#fbbf24!important}
+.symbol-suggest button small{color:#ffe7b8!important}
+@media(max-width:600px){.pm-mover-row{align-items:flex-start;flex-direction:column;gap:4px}.pm-mover-row .pm-meta{text-align:left}}
+</Style>
  </Styles><Worksheet ss:Name="Today's Watchlist"><Table>${columns}${xmlRows.join("")}</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/></PageSetup><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print></WorksheetOptions></Worksheet></Workbook>`;
- const blob=new Blob([workbook],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FNO_Today_Watchlist_24Dec2026.xml";a.style.display="none";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1500);
- $("status").textContent="Agreed watchlist downloaded: original setup columns retained, with separate News, Results and Pre-Market confirmation columns.";
+ const blob=new Blob([workbook],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`FNO_Top10_Bullish_Bearish_Watchlists_${new Date().toISOString().slice(0,10)}.xml`;a.style.display="none";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $("status").textContent="Bullish and bearish Top 10 watchlists downloaded in Excel-compatible XML format, with separate News, Results and Pre-Market confirmation columns.";
  }catch(err){$("status").textContent="Excel export error: "+err.message;console.error(err);}
 };
 
@@ -1568,19 +1961,26 @@ $("pdf").onclick=()=>{
 };
 window.addEventListener("afterprint",()=>document.body.classList.remove("dashboard-print-mode"));
 $("save").onclick=()=>{try{localStorage.setItem("fno3scanner",JSON.stringify({data,news:$("news").value,premarket:$("premarket").value,resultNotes:$("resultNotes").value,oiInitial,oiPrevious,oiLatest}));$("status").textContent="Saved to this browser/device."}catch(e){$("status").textContent="Storage unavailable. Export CSV/PDF to keep your work."}};
-try{let z=JSON.parse(localStorage.getItem("fno3scanner")||"null");if(z){if(Array.isArray(z.data))data=z.data;$("news").value=z.news||"";$("premarket").value=z.premarket||"";$("resultNotes").value=z.resultNotes||"";oiInitial=z.oiInitial||null;oiPrevious=z.oiPrevious||null;oiLatest=z.oiLatest||null;if(oiInitial)$("oiInitialState").textContent="✓ Restored saved initial snapshot";if(oiLatest)$("oiLatestState").textContent="✓ Restored saved latest snapshot";renderOI()}}catch(e){}
+try{let z=JSON.parse(localStorage.getItem("fno3scanner")||"null");if(z){if(Array.isArray(z.data))data=z.data;$("news").value=z.news||"";$("premarket").value=z.premarket||"";$("resultNotes").value=z.resultNotes||"";}}catch(e){}
 const themeSelect=$("themeSelect");
 function applyTheme(name){document.body.dataset.theme=name==="light"?"light":"dark";}
 themeSelect?.addEventListener("change",e=>applyTheme(e.target.value));
 applyTheme("dark");
 render();["news","resultNotes"].forEach(id=>$(id)?.addEventListener("input",renderConfluence));
-$("oiInitialFile")?.addEventListener("change",e=>{if(e.target.files?.[0])uploadOISnapshot(e.target.files[0],"initial")});
-$("oiLatestFile")?.addEventListener("change",e=>{if(e.target.files?.[0])uploadOISnapshot(e.target.files[0],"latest")});
+$("preMarketFile")?.addEventListener("change",e=>{if(e.target.files?.[0])uploadPreMarket(e.target.files[0]);e.target.value=""});
 
 ["search","sort","filter","news","resultNotes","pmGainers","pmLoosers"].forEach(id=>$(id)?.addEventListener("input",()=>{masterMode="all";renderConfluence()}));
 $("filter")?.addEventListener("change",()=>{masterMode="all";renderConfluence()});
-$("showBullShort")?.addEventListener("click",()=>{masterMode="bullshort";$("filter").value="all";renderConfluence()});
-$("showBearShort")?.addEventListener("click",()=>{masterMode="bearshort";$("filter").value="all";renderConfluence()});
+$("sortMaxConfluence")?.addEventListener("click",()=>{
+  if(!data.length){$("status").textContent="Upload screener CSVs first. Max confluence is calculated from R2G/S7, AI and TC-MC data.";return;}
+  masterMode="maxconfluence";
+  if($("filter"))$("filter").value="all";
+  headerSort={key:"setups",dir:"desc"};
+  renderConfluence();
+  const top=visibleWorkspaceRows[0];
+  $("status").textContent=`Ranked by distinct setup/selection count first (S7 flags + TC-MC/S9 flags + one directional AI selection), then source overlap and signal strength. ${top?`Top: ${top.Symbol} · ${top._setupCount} setups/selections · ${top._c}/3 sources.`:"No rows match the active filters."}`;
+  $("confluenceRows")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("showNewsResults")?.addEventListener("click",()=>{masterMode="newsresults";$("filter").value="all";renderConfluence()});
 $("showAllStocks")?.addEventListener("click",()=>{masterMode="all";$("filter").value="all";$("search").value="";renderConfluence()});
 
@@ -1598,7 +1998,7 @@ function renderReview(){
  $("reviewRows").innerHTML=rows.map(x=>`<tr class="${x.aligned===true?"review-aligned":x.aligned===false?"review-against":"review-pending"}"><td><b>${x.symbol}</b></td><td><span class="${x.bias==="Bullish"?"red":"green"}">${x.bias}</span></td><td>${x.ai_score}</td><td>${x.pm_gap===null?"—":(x.pm_gap>0?"+":"")+x.pm_gap.toFixed(2)+"%"}</td><td>${x.fut_open_pct===null?"—":(x.fut_open_pct>0?"+":"")+x.fut_open_pct.toFixed(2)+"%"}</td><td>${x.fut_close_pct===null?"—":(x.fut_close_pct>0?"+":"")+x.fut_close_pct.toFixed(2)+"%"}</td><td>${x.tc}</td><td>${x.s7}</td><td>${x.oi_pct===null?"—":(x.oi_pct>0?"+":"")+x.oi_pct.toFixed(2)+"%"}</td><td>${x.oi_type}</td><td>${x.aligned===null?'<span class="outcome-tag pending">● Pending</span>':x.aligned?'<span class="outcome-tag aligned">✓ ALIGNED</span>':'<span class="outcome-tag against">✕ AGAINST</span>'}</td></tr>`).join("")||'<tr><td colspan="11">No matching selections.</td></tr>';
 }
 ["reviewSearch","reviewBias","reviewResult"].forEach(id=>$(id)?.addEventListener(id==="reviewSearch"?"input":"change",renderReview));
-$("reviewCsv")?.addEventListener("click",()=>{const h=["Symbol","23 Dec AI bias","AI score","24 Dec premarket %","24 Dec futures open gap %","24 Dec futures close move %","TC/S9","S7","OI change %","OI + price read","Outcome"];const rows=[h,...REVIEW.map(x=>[x.symbol,x.bias,x.ai_score,x.pm_gap,x.fut_open_pct,x.fut_close_pct,x.tc,x.s7,x.oi_pct,x.oi_type,x.aligned===null?"No bhavcopy":x.aligned?"Aligned":"Against"])];download("23-24_Dec_Selection_Validation.csv",csv(rows));});
+$("reviewCsv")?.addEventListener("click",()=>{const h=["Symbol","23 Dec AI bias","AI score","24 Dec premarket %","24 Dec futures open gap %","24 Dec futures close move %","TC/S9","S7","Outcome"];const rows=[h,...REVIEW.map(x=>[x.symbol,x.bias,x.ai_score,x.pm_gap,x.fut_open_pct,x.fut_close_pct,x.tc,x.s7,x.oi_pct,x.oi_type,x.aligned===null?"No bhavcopy":x.aligned?"Aligned":"Against"])];download("23-24_Dec_Selection_Validation.csv",csv(rows));});
 renderReview();
 </script></main></div></div>
 
