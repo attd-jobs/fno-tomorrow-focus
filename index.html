@@ -54,6 +54,21 @@ textarea{width:100%;min-height:76px;resize:vertical}.footnote{font-size:11px;col
 
 
 
+
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body.filtered-print-mode{background:#fff!important;color:#20364b!important}
+ body.filtered-print-mode #filteredPrint{width:100%!important;max-width:none!important}
+ body.filtered-print-mode #filteredPrint .fp-head{padding:12px 15px!important;margin:0 0 10px!important}
+ body.filtered-print-mode #filteredPrint .fp-head h1{font-size:17pt!important;line-height:1.2!important}
+ body.filtered-print-mode #filteredPrint .fp-head p{font-size:9pt!important;line-height:1.35!important}
+ body.filtered-print-mode #filteredPrint .fp-table{width:100%!important;table-layout:fixed!important;font-size:7.5pt!important;line-height:1.25!important}
+ body.filtered-print-mode #filteredPrint .fp-table th{font-size:7pt!important;padding:6px 4px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ body.filtered-print-mode #filteredPrint .fp-table td{padding:5px 4px!important;white-space:normal!important;overflow-wrap:anywhere!important;vertical-align:top!important}
+ body.filtered-print-mode #filteredPrint .fp-table tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ body.filtered-print-mode #filteredPrint .fp-table thead{display:table-header-group!important}
+ body.filtered-print-mode #filteredPrint .fp-table tfoot{display:table-footer-group!important}
+}
 @media print{
  @page{size:A4 landscape;margin:7mm}
  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -788,6 +803,7 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 #status{font-weight:700}
 .upload .state{display:block;min-height:20px;line-height:1.45}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head><body>
 <div class="desk-shell">
 <aside class="desk-sidebar" aria-label="Main workspace navigation">
@@ -840,6 +856,17 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 
 <section class="panel" id="central-workspace"><div class="controls" style="justify-content:space-between"><h2 id="workspaceHeading">🔎 Central workspace — all 0 F&O stocks</h2><span id="count" class="muted">Loading scanner data…</span></div>
 <div class="controls no-print" style="margin-bottom:9px"><input id="search" placeholder="Search symbol / company"><select id="filter"><option value="all">All stocks</option><option value="news">News matches</option><option value="results">Results matches</option><option value="newsresults">News + Results matches</option><option value="pmgainers">Pre-Market Gainers</option><option value="pmloosers">Pre-Market Losers</option><option value="bullshort">Top 10 Bullish shortlist</option><option value="bearshort">Top 10 Bearish shortlist</option><option value="bullish">AI bullish</option><option value="bearish">AI bearish</option><option value="skip">AI skip</option><option value="LTC">LTC</option><option value="MTC">MTC</option><option value="TC">TC</option><option value="S9">S9</option><option value="RARE S9">Rare S9</option><option value="BRAHMOS">Brahmos</option><option value="S7">S7 any</option><option value="oiBull">OI bullish</option><option value="oiBear">OI bearish</option><option value="oiChanged">OI changed</option><option value="overlap">3-source overlap</option></select></div>
+<div class="controls no-print" id="dynamicScreenerFilters" style="margin:0 0 10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);display:block">
+ <strong style="display:block;margin-bottom:8px">Build your own combined stock filter</strong>
+ <div class="muted" style="margin-bottom:10px">Add as many conditions as you need. All conditions are combined with AND.</div>
+ <div id="customFilterRows"></div>
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+  <button type="button" id="addCustomFilter" class="primary">+ Add condition</button>
+  <button type="button" id="applyCustomFilters" class="good">Apply filters</button>
+  <button type="button" id="clearCustomFilters">Clear all</button>
+  <span id="dataFilterStatus" class="muted">Example: S7 A+ = 1 AND TC = 1 AND AI Daily Selection = 1.</span>
+ </div>
+</div>
 <div class="actions no-print" style="margin:8px 0"><button class="primary" id="exportFilteredExcel">Export Filtered Excel</button><button class="primary" id="exportFilteredPdf">Export Filtered PDF</button><button class="good" id="showBullShort">Generate Top 10 Bullish</button><button class="danger" id="showBearShort">Generate Top 10 Bearish</button><button id="showNewsResults">Show News / Results Matches</button><button id="showAllStocks">Show All 0 Stocks</button></div>
 <div class="tv-watchlist no-print" style="margin:12px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
@@ -860,12 +887,12 @@ body:not(.theme-light) #central-workspace #showAllStocks{
 const INITIAL=[];
 let data=INITIAL.map(x=>({...x})),notes={};
 const $=id=>document.getElementById(id),num=v=>(v===null||v===undefined||v===""||v==="")?null:Number(v),yes=v=>Number(v||0)===1;
-const r2gKeys=["S7 BOB","S7 BOB+","S7 A+","S7 A++","S7 Ulta-Pulta","S7 Ulta-Pulta+"];
-const dailyKeys=["LTC","MTC","TC","S9","RARE S9","BRAHMOS"];
+const r2gKeys=["S7 BOB","S7 BOB+","S7 A+","S7 A++","S7 Ulta-Pulta","S7 Ulta-Pulta+","S7"];
+const dailyKeys=["ATC","LTC","MTC","TC","S9","RARE S9","BRAHMOS"];
 function s7flags(x){return r2gKeys.filter(k=>yes(x[k])).map(k=>k.replace("S7 ",""))}
 function dailyflags(x){return dailyKeys.filter(k=>yes(x[k]))}
 function bias(x){let v=num(x["Daily Selection (1 Bull / -1 Bear / 0 Skip)"]);return v===1?"Bullish":v===-1?"Bearish":"Skip"}
-function points(x){let b=bias(x),directional=num(b==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"])||0;let p=(num(x["R2G Priority Score"])||0)*8;let d=dailyflags(x).reduce((a,k)=>a+({LTC:10,MTC:8,"RARE S9":8,S9:5,BRAHMOS:4,TC:3}[k]||0),0);let ext=num(x["Daily Extension ATR"]);let penalty=ext===null?0:Math.max(0,ext-1)*5;return Math.round(directional+p+d-penalty)}
+function points(x){let b=bias(x),directional=num(b==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"])||0;let p=(num(x["R2G Priority Score"])??num(x["R2G S7 Class Code"])??0)*8;let d=dailyflags(x).reduce((a,k)=>a+({ATC:0,LTC:10,MTC:8,"RARE S9":8,S9:5,BRAHMOS:4,TC:3}[k]||0),0);let ext=num(x["Daily Extension ATR"]);let penalty=ext===null?0:Math.max(0,ext-1)*5;return Math.round(directional+p+d-penalty)}
 function reason(x){let a=[];if((num(x["R2G Priority Score"])||0)>0)a.push("R2G score "+x["R2G Priority Score"]);let sf=s7flags(x);if(sf.length)a.push("S7 "+sf.join("/"));let df=dailyflags(x);if(df.length)a.push(df.join("/"));a.push("AI "+bias(x)+" "+(bias(x)==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"]));let ex=num(x["Daily Extension ATR"]);if(ex!==null)a.push("Extension "+ex.toFixed(2)+" ATR");return a.join(" · ")}
 function ranked(side){return data.filter(x=>bias(x)===side).map(x=>({...x,_points:points(x)})).sort((a,b)=>b._points-a._points||a.Symbol.localeCompare(b.Symbol))}
 function chip(label,cls=""){return `<span class="chip ${cls}">${label}</span>`}
@@ -988,6 +1015,106 @@ async function uploadOISnapshot(file,kind){
  }catch(e){$("oiStatus").textContent="Bhavcopy upload error: "+e.message;}
 }
  let headerSort={key:"overlap",dir:"desc"};
+let activeSourceFilters=[];
+let customFilterRowCount=0;
+function availableFilterFields(){
+ const items=[];
+ for(const [source,label] of [["r2g","R2G / S7"],["tc","TC / S9"],["ai","AI Intelligence"]]){
+   const map=uploadedSources[source];
+   if(map&&map.size){
+     const fields=new Set();
+     for(const row of map.values())Object.keys(row).forEach(k=>{
+       if(!["Symbol","symbol","Description","description","Symbol Name","symbol name"].includes(k))fields.add(k);
+     });
+     [...fields].sort((a,b)=>a.localeCompare(b)).forEach(field=>items.push({key:source+"::"+field,label:label+" · "+field,source,field}));
+   }
+ }
+ items.push({key:"virtual::News",label:"News · Mentioned in news",source:"virtual",field:"News"});
+ items.push({key:"virtual::Results",label:"Results · Announced results",source:"virtual",field:"Results"});
+ items.push({key:"virtual::Pre-Market",label:"Pre-Market · Gainer / Loser",source:"virtual",field:"Pre-Market"});
+ return items;
+}
+function addCustomFilterRow(){
+ const host=$("customFilterRows");if(!host)return;
+ const fields=availableFilterFields();const rowId="customFilter"+(++customFilterRowCount);
+ const row=document.createElement("div");row.className="filter-row";row.dataset.filterId=rowId;
+ row.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0";
+ const field=document.createElement("select");field.className="custom-filter-field";field.style.minWidth="260px";field.setAttribute("aria-label","Filter field");
+ if(!fields.length){const o=document.createElement("option");o.value="";o.textContent="Upload screener CSV first";field.append(o);}
+ fields.forEach(item=>{const o=document.createElement("option");o.value=item.key;o.textContent=item.label;field.append(o);});
+ const op=document.createElement("select");op.className="custom-filter-op";op.setAttribute("aria-label","Condition");
+ [["eq","Equals"],["neq","Does not equal"],["gte","Greater than or equal"],["lte","Less than or equal"],["contains","Contains text"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;op.append(o);});
+ const val=document.createElement("input");val.className="custom-filter-value";val.placeholder="Value (e.g. 1, A+, Bullish)";val.style.maxWidth="210px";val.setAttribute("aria-label","Filter value");
+ const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.className="";
+ remove.onclick=()=>{
+   row.remove();
+   // Removing a visible condition must never leave its previously applied
+   // filter silently active in the table/watchlist.
+   activeSourceFilters=[];
+   $("dataFilterStatus").textContent="Condition removed. Click Apply filters to apply the remaining rows.";
+   renderConfluence();
+ };
+ row.append(field,op,val,remove);host.append(row);
+}
+function refreshCustomFilterOptions(){
+ const fields=availableFilterFields();
+ $("customFilterRows")?.querySelectorAll(".custom-filter-field").forEach(select=>{
+   const prior=select.value;select.innerHTML="";
+   fields.forEach(item=>{const o=document.createElement("option");o.value=item.key;o.textContent=item.label;select.append(o);});
+   if(fields.some(item=>item.key===prior))select.value=prior;
+ });
+}
+function filterNumeric(value){
+ const s=String(value??"").trim().replace(/,/g,"");if(!s)return null;
+ const m=s.match(/-?\\d+(?:\\.\\d+)?/);return m?Number(m[0]):null;
+}
+function filterRowValue(row,key){
+ if(Object.prototype.hasOwnProperty.call(row,key))return row[key];
+ const normalized=String(key).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const actual=Object.keys(row).find(k=>String(k).toLowerCase().replace(/[^a-z0-9]+/g," ").trim()===normalized);
+ return actual===undefined?"":row[actual];
+}
+function customConditionMatches(row,condition,context){
+ let raw="";
+ if(condition.source==="virtual"){
+   if(condition.field==="News")raw=context.newsSet.has(row.Symbol)?"1":"0";
+   else if(condition.field==="Results")raw=context.resultSet.has(row.Symbol)?"1":"0";
+   else raw=context.pmGainers.has(row.Symbol)?"Gainer":context.pmLoosers.has(row.Symbol)?"Loser":"None";
+ }else{
+   const sourceRow=uploadedSources[condition.source]?.get(row.Symbol)||{};
+   raw=filterRowValue(sourceRow,condition.field);
+ }
+ const text=String(raw??"").trim(),target=condition.value,n=filterNumeric(raw),tn=filterNumeric(target);
+ if(condition.op==="contains")return text.toLowerCase().includes(target.toLowerCase());
+ if(condition.op==="eq")return n!==null&&tn!==null?n===tn:text.toLowerCase()===target.toLowerCase();
+ if(condition.op==="neq")return n!==null&&tn!==null?n!==tn:text.toLowerCase()!==target.toLowerCase();
+ if(condition.op==="gte")return n!==null&&tn!==null&&n>=tn;
+ if(condition.op==="lte")return n!==null&&tn!==null&&n<=tn;
+ return false;
+}
+$("addCustomFilter").onclick=addCustomFilterRow;
+$("applyCustomFilters").onclick=()=>{
+ const fields=availableFilterFields(),conditions=[];
+ for(const row of $("customFilterRows").querySelectorAll(".filter-row")){
+   const key=row.querySelector(".custom-filter-field")?.value||"",value=row.querySelector(".custom-filter-value")?.value.trim()||"";
+   if(!key&&!value)continue;
+   if(!key||!value){$("dataFilterStatus").textContent="Complete or remove each condition row.";return;}
+   const item=fields.find(x=>x.key===key);if(item)conditions.push({...item,op:row.querySelector(".custom-filter-op").value,value});
+ }
+ if(!conditions.length){$("dataFilterStatus").textContent="Add at least one condition.";return;}
+ activeSourceFilters=conditions;masterMode="all";if($("filter"))$("filter").value="all";renderConfluence();
+};
+$("clearCustomFilters").onclick=()=>{
+ activeSourceFilters=[];
+ $("customFilterRows").innerHTML="";customFilterRowCount=0;addCustomFilterRow();
+ masterMode="all";if($("filter"))$("filter").value="all";
+ renderConfluence();
+ $("dataFilterStatus").textContent="All custom conditions cleared. Showing the full uploaded stock universe.";
+};
+function applyDataFieldFilters(rows,context){
+ if(!activeSourceFilters.length)return rows;
+ return rows.filter(row=>activeSourceFilters.every(condition=>customConditionMatches(row,condition,context)));
+}
 function renderConfluence(){
   const body=$("confluenceRows"); if(!body)return;
   const newsSet=mentionedSymbols($("news")?.value), resultSet=mentionedSymbols($("resultNotes")?.value), pmGainers=mentionedSymbols($("pmGainers")?.value), pmLoosers=mentionedSymbols($("pmLoosers")?.value);
@@ -1013,36 +1140,59 @@ function renderConfluence(){
   else if(mode==="bearish")arr=arr.filter(x=>bias(x)==="Bearish");
   else if(mode==="skip")arr=arr.filter(x=>bias(x)==="Skip");
   else if(mode==="overlap")arr=arr.filter(x=>x._c===3);
-  else if(["LTC","MTC","TC","S9","RARE S9","BRAHMOS"].includes(mode))arr=arr.filter(x=>dailyflags(x).includes(mode));
+  else if(["ATC","LTC","MTC","TC","S9","RARE S9","BRAHMOS"].includes(mode))arr=arr.filter(x=>dailyflags(x).includes(mode));
   else if(mode==="S7")arr=arr.filter(x=>s7flags(x).length>0);
   else if(mode==="oiBull")arr=arr.filter(x=>x._oi&&oiDirection(x._oi.sentiment)==="Bullish");
   else if(mode==="oiBear")arr=arr.filter(x=>x._oi&&oiDirection(x._oi.sentiment)==="Bearish");
   else if(mode==="oiChanged")arr=arr.filter(x=>x._oiPrevious&&x._oi&&x._oi.sentiment!==x._oiPrevious.sentiment);
+  if(activeSourceFilters.length){
+    arr=applyDataFieldFilters(arr,{newsSet,resultSet,pmGainers,pmLoosers});
+    const status=$("dataFilterStatus");
+    if(status)status.textContent=`Applied ${activeSourceFilters.length} condition(s) with AND · ${arr.length} matching stocks`;
+  }
   const sort=$("sort")?.value||"focus";
-  arr.sort((a,b)=>{
-    let v=0, k=headerSort.key;
-    if(k==="symbol")v=a.Symbol.localeCompare(b.Symbol);
-    else if(k==="r2g")v=(num(a["R2G Priority Score"])||0)-(num(b["R2G Priority Score"])||0);
-    else if(k==="ai")v=(num(a["Daily Bull Score"])||0)-(num(b["Daily Bull Score"])||0);
-    else if(k==="tc")v=Number(dailyflags(a).length>0)-Number(dailyflags(b).length>0);
-    else if(k==="news")v=Number(a._news)-Number(b._news);
-    else if(k==="results")v=Number(a._results)-Number(b._results);
-    else if(k==="premarket")v=(a._pm==="Gainer"?2:a._pm==="Looser"?1:0)-(b._pm==="Gainer"?2:b._pm==="Looser"?1:0);
-    else if(k==="oi")v=(a._oi?.oi??-999)-(b._oi?.oi??-999);
-    else if(k==="overlap")v=a._c-b._c;
-    else if(k==="direction")v=(bias(a)==="Bullish"?2:bias(a)==="Bearish"?1:0)-(bias(b)==="Bullish"?2:bias(b)==="Bearish"?1:0);
-    else if(k==="score")v=a._score-b._score;
-    else if(sort==="alpha")v=a.Symbol.localeCompare(b.Symbol);
-    else if(sort==="bull")v=(num(a["Daily Bull Score"])||0)-(num(b["Daily Bull Score"])||0);
-    else if(sort==="bear")v=(num(a["Daily Bear Score"])||0)-(num(b["Daily Bear Score"])||0);
-    else if(sort==="r2g")v=(num(a["R2G Priority Score"])||0)-(num(b["R2G Priority Score"])||0);
-    else if(["LTC","MTC","TC","S9","RARE S9","BRAHMOS"].includes(sort))v=Number(dailyflags(a).includes(sort))-Number(dailyflags(b).includes(sort));
-    else if(sort==="extension")v=(num(b["Daily Extension ATR"])??-999)-(num(a["Daily Extension ATR"])??-999);
-    else if(sort==="tcage")v=(num(b["TC AGE"])??-999)-(num(a["TC AGE"])??-999);
-    else v=a._c-b._c||a._score-b._score;
-    if(k==="rank" || k==="overlap" || k==="score" || k==="news" || k==="results" || k==="r2g" || k==="ai" || k==="tc" || k==="direction" || k==="premarket" || k==="oi") {
-      if(v===0) v=a.Symbol.localeCompare(b.Symbol);
+  const compareText=(a,b)=>String(a??"").localeCompare(String(b??""),undefined,{numeric:true,sensitivity:"base"});
+  const compareNumber=(a,b)=>((Number.isFinite(a)?a:-Infinity)-(Number.isFinite(b)?b:-Infinity));
+  const sortValue=(x,key)=>{
+    if(key==="rank"||key==="overlap")return x._c;
+    if(key==="symbol")return x.Symbol;
+    if(key==="r2g"){
+      const priority=num(x["R2G Priority Score"]);
+      const classCode=num(x["R2G S7 Class Code"]);
+      // When the uploaded screener has no numeric score/class-code column,
+      // derive a sortable setup-strength value from the actual S7 flags.
+      const setupWeights=[
+        ["S7 A++",8],["S7 A+",7],["S7 Ulta-Pulta+",6],
+        ["S7 Ulta-Pulta",5],["S7 BOB+",4],["S7 BOB",3],["S7",1]
+      ];
+      const setupScore=setupWeights.reduce((sum,[field,weight])=>sum+(yes(x[field])?weight:0),0);
+      return priority!==null?priority:(classCode!==null?classCode:setupScore);
     }
+    if(key==="ai"){
+      const b=bias(x);
+      if(b==="Bullish")return num(x["Daily Bull Score"])??0;
+      if(b==="Bearish")return num(x["Daily Bear Score"])??0;
+      return -1;
+    }
+    if(key==="tc")return dailyflags(x).length;
+    if(key==="news")return x._news?1:0;
+    if(key==="results")return x._results?1:0;
+    if(key==="premarket")return x._pm==="Gainer"?2:x._pm==="Looser"?1:0;
+    if(key==="oi")return x._oi?.oi??-1;
+    if(key==="direction")return bias(x)==="Bullish"?2:bias(x)==="Bearish"?1:0;
+    if(key==="score")return x._score??0;
+    return x._score??0;
+  };
+  arr.sort((a,b)=>{
+    const key=headerSort.key;
+    const av=sortValue(a,key),bv=sortValue(b,key);
+    let v=(key==="symbol")?compareText(av,bv):compareNumber(av,bv);
+    if(v===0 && key==="r2g"){
+      const labelA=[...(yes(a["S7 A++"])?["A++"]:[]),...(yes(a["S7 A+"])?["A+"]:[]),...(yes(a["S7 Ulta-Pulta+"])?["Ulta-Pulta+"]:[]),...(yes(a["S7 Ulta-Pulta"])?["Ulta-Pulta"]:[]),...(yes(a["S7 BOB+"])?["BOB+"]:[]),...(yes(a["S7 BOB"])?["BOB"]:[]),...(yes(a["S7"])?["S7"]:[])].join(" ");
+      const labelB=[...(yes(b["S7 A++"])?["A++"]:[]),...(yes(b["S7 A+"])?["A+"]:[]),...(yes(b["S7 Ulta-Pulta+"])?["Ulta-Pulta+"]:[]),...(yes(b["S7 Ulta-Pulta"])?["Ulta-Pulta"]:[]),...(yes(b["S7 BOB+"])?["BOB+"]:[]),...(yes(b["S7 BOB"])?["BOB"]:[]),...(yes(b["S7"])?["S7"]:[])].join(" ");
+      v=compareText(labelA,labelB);
+    }
+    if(v===0 && key!=="symbol")v=compareText(a.Symbol,b.Symbol);
     return headerSort.dir==="asc"?v:-v;
   });
   document.querySelectorAll('th[data-sort]').forEach(th=>{
@@ -1058,7 +1208,7 @@ function renderConfluence(){
   body.innerHTML="";
   arr.forEach((x,i)=>{
     const tr=document.createElement("tr");
-    const r2g=[...(num(x["R2G Priority Score"])>0?["R2G "+x["R2G Priority Score"]]:[]),...s7flags(x)].join(" / ")||"—";
+    const r2g=[...(num(x["R2G Priority Score"])>0?["R2G "+x["R2G Priority Score"]]:[]),...(num(x["R2G S7 Class Code"])>0?["Class "+x["R2G S7 Class Code"]]:[]),...s7flags(x),...(yes(x["S7 A+"])?["A+"]:[]),...(yes(x["S7 Ulta-Pulta"])?["Ulta-Pulta"]:[])].filter((v,i,a)=>a.indexOf(v)===i).join(" / ")||"—";
     const ai=bias(x)==="Skip"?"Skip":bias(x)+" · "+(bias(x)==="Bullish"?x["Daily Bull Score"]:x["Daily Bear Score"]);
     const tc=dailyflags(x).join(" / ")||"—";
     const oiText=x._oi?x._oi.sentiment+" · "+x._oi.oi.toFixed(1)+"%":"—";
@@ -1122,6 +1272,8 @@ function renderResults(rows){let body=$("resultsRows");body.innerHTML="";if(!row
 async function fetchSource(kind){let input=$(kind+"Url"),status=$(kind+"Status"),button=$(kind==="news"?"fetchNews":"fetchResults"),url=input.value.trim();if(!url){status.textContent="Please paste a source URL first.";return}let valid=safeLink(url);if(!valid){status.textContent="Enter a valid http/https URL.";return}button.disabled=true;status.textContent="Sending URL to online source service…";try{let res=await fetch(`/api/discover/${kind}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:valid})});let result=await res.json();if(!res.ok)throw new Error(result.detail||"Source could not be processed");if(kind==="news")renderNews(result.matches||[]);else renderResults(result.matches||[]);status.textContent=result.message||`Source checked. ${(result.matches||[]).length} F&O matches.`}catch(e){status.textContent=`Automatic retrieval unavailable: ${e.message}. The deployed backend needs a compatible source adapter; no dates or matches have been invented.`}finally{button.disabled=false}}
 $("fetchNews").onclick=()=>fetchSource("news");$("fetchResults").onclick=()=>fetchSource("results");
 const uploadedSources={r2g:new Map(),tc:new Map(),ai:new Map()};
+// Initialize the first custom filter row only after uploadedSources exists.
+addCustomFilterRow();
 async function loadFile(file,kind){
  try{
   const rows=parseCSV(await file.text());
@@ -1132,6 +1284,31 @@ async function loadFile(file,kind){
   const parsed=rows.map(r=>{
     const obj=Object.fromEntries(heads.map((h,i)=>[h,r[i]??""]));
     const symbol=String(obj[symHead]||"").trim().toUpperCase();
+
+    // Normalize common Pine Screener AI export headers into the dashboard's
+    // canonical fields. The uploaded 26-Dec export uses AI Direction + AI Rank Score,
+    // not the older Daily Selection / Bull Score / Bear Score headers.
+    if(kind==="ai"){
+      const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+      const find=(tests)=>heads.find(k=>tests.some(t=>norm(k)===norm(t)));
+      const directionHead=find([
+        "AI Direction (1 Bull / -1 Bear / 0 Skip)","AI Direction","Daily Selection (1 Bull / -1 Bear / 0 Skip)","Daily Selection"
+      ]);
+      const scoreHead=find(["AI Rank Score","Daily AI Score","AI Score","Daily Bull Score","Daily Bear Score"]);
+      if(directionHead){
+        const direction=Number(String(obj[directionHead]).trim());
+        if(Number.isFinite(direction)){
+          obj["Daily Selection (1 Bull / -1 Bear / 0 Skip)"]=direction>0?1:direction<0?-1:0;
+          if(scoreHead){
+            const score=Number(String(obj[scoreHead]).replace(/,/g,"").trim());
+            if(Number.isFinite(score)){
+              if(direction>0)obj["Daily Bull Score"]=score;
+              else if(direction<0)obj["Daily Bear Score"]=score;
+            }
+          }
+        }
+      }
+    }
     return {symbol,obj};
   }).filter(x=>x.symbol);
   if(!parsed.length)throw new Error("No valid stock symbols found in this CSV.");
@@ -1143,6 +1320,7 @@ async function loadFile(file,kind){
     }
   }
   data=[...merged.values()];
+  refreshCustomFilterOptions();
   $(kind+"State").textContent=`✓ Loaded ${file.name} · ${parsed.length} symbols`;
   $("status").textContent=`${data.length} unique F&O symbols merged from uploaded screeners.`;
   render();
@@ -1154,7 +1332,7 @@ async function loadFile(file,kind){
 ["r2g","tc","ai"].forEach(k=>$(k+"File").onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0],k)});
 function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 function download(name,content){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8;"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$("exportAll").onclick=()=>{let headers=Object.keys(data[0]);download("FNO_3Scanner_Merged_2026-12-24.csv",csv([headers,...data.map(x=>headers.map(h=>x[h]))]));$("status").textContent="Merged CSV exported. In Google Sheets: File → Import → Upload → select this CSV."};
+$("exportAll").onclick=()=>{if(!data.length){$("status").textContent="No scanner data to export.";return;}let headers=Object.keys(data[0]),stamp=new Date().toISOString().slice(0,10);download(`FNO_Combined_Scanner_Data_${stamp}.csv`,csv([headers,...data.map(x=>headers.map(h=>x[h]))]));$("status").textContent="Combined scanner CSV exported."};
 function cleanEvidence(x){let parts=[];let sf=s7flags(x);if(sf.length)parts.push("S7: "+sf.join(", "));let rp=num(x["R2G Priority Score"]);if(rp!==null&&rp>0)parts.push("R2G score "+rp);let df=dailyflags(x);if(df.length)parts.push(df.join(", "));let rv=num(x["Daily Relative Volume"]);if(rv!==null&&rv>=1)parts.push("RelVol "+rv.toFixed(2)+"x");let ex=num(x["Daily Extension ATR"]);if(ex!==null&&ex>1.5)parts.push("Extended "+ex.toFixed(2)+" ATR");return parts.length?parts.join(" · "):"No additional setup flag"}
 
 
@@ -1213,27 +1391,124 @@ function filteredExportRows(){
 }
 $("exportFilteredExcel").onclick=()=>{
  try{
-  const rows=filteredExportRows(); if(!rows.length){$("status").textContent="No visible stocks to export. Change the filter or search.";return;}
-  const heads=["Rank","Symbol","R2G / S7 · 5m","AI Daily","TC-MC Daily","News","Results","Pre-Market","OI Sentiment","OI Change","Technical overlap","Direction","Combined score"];
-  const xmlRow=(vals,style)=>`<Row ss:StyleID="${style}">${vals.map(v=>`<Cell><Data ss:Type="${typeof v==="number"?"Number":"String"}">${xmlEscape(v)}</Data></Cell>`).join("")}</Row>`;
-  const body=rows.map((x,i)=>xmlRow([x.rank,x.symbol,x.r2g,x.ai,x.tc,x.news,x.results,x.pm,x.oi,x.oiChange,x.overlap,x.direction,x.score],x.direction==="Bullish"?"Bull":x.direction==="Bearish"?"Bear":"Body")).join("");
-  const widths=[35,75,120,95,120,45,50,75,105,95,85,75,75].map(w=>`<Column ss:Width="${w}"/>`).join("");
-  const xml=`<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="Default"><Font ss:FontName="Aptos" ss:Size="10" ss:Color="#20364B"/><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style><Style ss:ID="Title"><Interior ss:Color="#12395B" ss:Pattern="Solid"/><Font ss:Bold="1" ss:Size="16" ss:Color="#FFFFFF"/></Style><Style ss:ID="Sub"><Interior ss:Color="#12395B" ss:Pattern="Solid"/><Font ss:Size="9" ss:Color="#D9E8F5"/></Style><Style ss:ID="Head"><Interior ss:Color="#284A68" ss:Pattern="Solid"/><Font ss:Bold="1" ss:Color="#FFFFFF"/></Style><Style ss:ID="Bull"><Interior ss:Color="#EAF6F1" ss:Pattern="Solid"/><Font ss:Color="#147454"/></Style><Style ss:ID="Bear"><Interior ss:Color="#FBECEF" ss:Pattern="Solid"/><Font ss:Color="#A83D55"/></Style><Style ss:ID="Body"><Interior ss:Color="#F2F6FA" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="Filtered Stocks"><Table>${widths}<Row ss:StyleID="Title"><Cell ss:MergeAcross="12"><Data ss:Type="String">CENTRAL WORKSPACE — FILTERED STOCKS</Data></Cell></Row><Row ss:StyleID="Sub"><Cell ss:MergeAcross="12"><Data ss:Type="String">${xmlEscape(filteredExportTitle())} · ${rows.length} stocks</Data></Cell></Row>${xmlRow(heads,"Head")}${body}</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/></PageSetup><Print><FitWidth>1</FitWidth></Print></WorksheetOptions></Worksheet></Workbook>`;
-  const blob=new Blob([xml],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FNO_Central_Workspace_Filtered.xml";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
-  $("status").textContent=`Exported ${rows.length} currently visible stocks to Excel.`;
+  const rows=filteredExportRows();
+  if(!rows.length){$("status").textContent="No visible stocks to export. Change the filter or search.";return;}
+  if(!window.XLSX){$("status").textContent="Excel Open XML library did not load. Check internet access and try again.";return;}
+  const stamp=new Date().toISOString().slice(0,10);
+  const title=filteredExportTitle();
+  const report=[
+   ["F&O TOMORROW FOCUS — CENTRAL WORKSPACE"],
+   ["Report date",stamp],
+   ["Applied filters",title],
+   ["Stocks exported",rows.length],
+   [],
+   ["Rank","Symbol","R2G / S7 · 5m","AI Daily","TC-MC Daily","News","Results","Pre-Market","OI Sentiment","OI Change","Technical Overlap","Direction","Combined Score"],
+   ...rows.map(x=>[x.rank,x.symbol,x.r2g,x.ai,x.tc,x.news,x.results,x.pm,x.oi,x.oiChange,x.overlap,x.direction,x.score])
+  ];
+  const ws=XLSX.utils.aoa_to_sheet(report);
+  ws["!cols"]=[{wch:8},{wch:18},{wch:24},{wch:18},{wch:25},{wch:12},{wch:12},{wch:24},{wch:24},{wch:16},{wch:20},{wch:14},{wch:17}];
+  ws["!freeze"]={xSplit:0,ySplit:6};
+  ws["!autofilter"]={ref:`A6:M${6+rows.length}`};
+  ws["!rows"]=[{hpt:28},{hpt:20},{hpt:20},{hpt:20},{hpt:8},{hpt:24}];
+  const summary=XLSX.utils.aoa_to_sheet([
+   ["F&O TOMORROW FOCUS — EXPORT SUMMARY"],
+   ["Report date",stamp],
+   ["Module","Central Workspace"],
+   ["Applied filters",title],
+   ["Exported stocks",rows.length],
+   ["Bullish",rows.filter(x=>x.direction==="Bullish").length],
+   ["Bearish",rows.filter(x=>x.direction==="Bearish").length],
+   ["Neutral / Skip",rows.filter(x=>x.direction!=="Bullish"&&x.direction!=="Bearish").length],
+   [],
+   ["Note","Ranking scores are comparison metrics, not probabilities or entry signals."],
+   ["Trade discipline","Wait for a completed 5-minute confirmation; define invalidation and risk before entry."]
+  ]);
+  summary["!cols"]=[{wch:25},{wch:95}];
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,summary,"Report Summary");
+  XLSX.utils.book_append_sheet(wb,ws,"Filtered Stocks");
+  XLSX.writeFile(wb,`FNO_Central_Workspace_${stamp}.xlsx`,{bookType:"xlsx",compression:true});
+  $("status").textContent=`Exported ${rows.length} visible stocks as an Excel Open XML workbook.`;
  }catch(e){$("status").textContent="Filtered Excel export error: "+e.message;console.error(e)}
 };
 $("exportFilteredPdf").onclick=()=>{
  try{
-  const rows=filteredExportRows();if(!rows.length){$("status").textContent="No visible stocks to export. Change the filter or search.";return;}
+  const rows=filteredExportRows();
+  if(!rows.length){$("status").textContent="No visible stocks to export. Change the filter or search.";return;}
   const title=filteredExportTitle();
-  const esc=s=>escapeHtml(s);
-  const body=rows.map(x=>`<tr class="${x.direction==="Bullish"?"bull":x.direction==="Bearish"?"bear":""}"><td>${x.rank}</td><td><b>${esc(x.symbol)}</b></td><td>${esc(x.r2g)}</td><td>${esc(x.ai)}</td><td>${esc(x.tc)}</td><td>${x.news}</td><td>${x.results}</td><td>${esc(x.pm)}</td><td>${esc(x.oi)}</td><td>${esc(x.oiChange)}</td><td>${esc(x.overlap)}</td><td>${esc(x.direction)}</td><td><b>${x.score}</b></td></tr>`).join("");
-  $("filteredPrint").innerHTML=`<div class="fp-head"><h1>CENTRAL WORKSPACE — FILTERED STOCKS</h1><p>${esc(title)} · ${rows.length} stocks</p></div><table class="fp-table"><colgroup><col style="width:3%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:8%"><col style="width:10%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:5%"></colgroup><thead><tr><th>#</th><th>Symbol</th><th>R2G / S7 · 5m</th><th>AI Daily</th><th>TC-MC Daily</th><th>News</th><th>Results</th><th>Pre-Market</th><th>OI Sentiment</th><th>OI Change</th><th>Overlap</th><th>Direction</th><th>Score</th></tr></thead><tbody>${body}</tbody></table>`;
-  document.body.classList.add("filtered-print-mode");window.print();
+  const esc=s=>escapeHtml(String(s??"—"));
+  const reportDate=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+  const generated=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+  const bull=rows.filter(x=>x.direction==="Bullish").length;
+  const bear=rows.filter(x=>x.direction==="Bearish").length;
+  const neutral=rows.length-bull-bear;
+  const body=rows.map((x,i)=>`<tr>
+   <td class="rank">${i+1}</td><td class="symbol">${esc(x.symbol)}</td>
+   <td>${esc(x.r2g)}</td><td>${esc(x.ai)}</td><td>${esc(x.tc)}</td>
+   <td class="center">${esc(x.news)}</td><td class="center">${esc(x.results)}</td>
+   <td>${esc(x.pm)}</td><td>${esc(x.oi)}</td><td>${esc(x.oiChange)}</td>
+   <td class="center">${esc(x.overlap)}</td>
+   <td><span class="bias ${x.direction==="Bullish"?"bull":x.direction==="Bearish"?"bear":"neutral"}">${esc(x.direction)}</span></td>
+   <td class="score">${esc(x.score)}</td>
+  </tr>`).join("");
+  const report=`<!doctype html><html><head><meta charset="utf-8"><title>FNO_Central_Workspace_${new Date().toISOString().slice(0,10)}</title>
+  <style>
+   @page{size:A4 landscape;margin:11mm 9mm 12mm}
+   *{box-sizing:border-box}
+   html,body{margin:0;padding:0;background:#fff;color:#24364a;font-family:Arial,Helvetica,sans-serif}
+   body{font-size:8pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+   .sheet{width:100%;max-width:100%;margin:0 auto}
+   .masthead{background:#12395b;color:#fff;padding:13px 16px 11px;border-bottom:4px solid #1b7890}
+   .brand{font-size:8pt;letter-spacing:1.7px;font-weight:700;color:#b9d6e8;text-transform:uppercase;margin-bottom:5px}
+   h1{font-size:17pt;line-height:1.15;margin:0 0 5px;font-weight:700}
+   .sub{font-size:8.5pt;color:#d9e8f5;line-height:1.35}
+   .meta{display:flex;justify-content:space-between;gap:12px;margin:9px 0 8px;font-size:8pt;color:#526579}
+   .filter{background:#edf3f8;border:1px solid #d4e0ea;border-left:4px solid #2870a8;padding:7px 10px;margin-bottom:9px;font-size:8pt;line-height:1.35}
+   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 10px}
+   .kpi{border:1px solid #d8e2eb;background:#f5f8fb;padding:7px 9px}
+   .kpi b{display:block;font-size:13pt;line-height:1.1;color:#173d60}
+   .kpi span{display:block;font-size:7pt;color:#65788a;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+   table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.15pt;line-height:1.22}
+   col.rank{width:3.5%} col.symbol{width:8%} col.r2g{width:8%} col.ai{width:8%} col.tc{width:10%}
+   col.news{width:4.5%} col.results{width:5%} col.pm{width:8%} col.oi{width:10%} col.oichange{width:7%}
+   col.overlap{width:6%} col.direction{width:8%} col.score{width:4%}
+   thead{display:table-header-group}
+   th{background:#284f70;color:#fff;text-align:left;font-size:6.8pt;letter-spacing:.25px;padding:7px 4px;border:1px solid #284f70;vertical-align:middle;overflow-wrap:anywhere}
+   td{padding:6px 4px;border:1px solid #dce4eb;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}
+   tbody tr:nth-child(even){background:#f0f5f9}
+   tbody tr{break-inside:avoid;page-break-inside:avoid}
+   td.rank,td.center{text-align:center}
+   td.rank{color:#60758a;font-weight:700}
+   td.symbol{font-weight:700;color:#173d60;letter-spacing:.2px}
+   td.score{text-align:center;font-weight:700;color:#173d60}
+   .bias{display:inline-block;padding:3px 5px;border-radius:3px;font-weight:700;font-size:6.5pt;white-space:nowrap}
+   .bias.bull{background:#dff2e9;color:#126747}
+   .bias.bear{background:#fae5e9;color:#a12f48}
+   .bias.neutral{background:#e9eef3;color:#566779}
+   .foot{margin-top:9px;padding-top:6px;border-top:1px solid #d7e1e9;display:flex;justify-content:space-between;color:#718194;font-size:7pt}
+   @media screen{body{background:#e8edf2;padding:18px}.sheet{background:#fff;max-width:1100px;padding:16px;box-shadow:0 2px 12px #20364b22}}
+  </style></head><body><main class="sheet">
+   <header class="masthead"><div class="brand">F&amp;O Tomorrow Focus · Market Intelligence Desk</div><h1>Central Workspace — Filtered Stock Report</h1><div class="sub">Structured scanner comparison · NSE F&amp;O universe</div></header>
+   <div class="meta"><span><b>Report date:</b> ${esc(reportDate)}</span><span><b>Generated:</b> ${esc(generated)} IST</span><span><b>Stocks:</b> ${rows.length}</span></div>
+   <div class="filter"><b>Applied view / filters:</b> ${esc(title)}</div>
+   <section class="kpis">
+    <div class="kpi"><b>${rows.length}</b><span>Stocks in report</span></div>
+    <div class="kpi"><b style="color:#147454">${bull}</b><span>Bullish direction</span></div>
+    <div class="kpi"><b style="color:#a83d55">${bear}</b><span>Bearish direction</span></div>
+    <div class="kpi"><b>${neutral}</b><span>Neutral / skip</span></div>
+   </section>
+   <table><colgroup><col class="rank"><col class="symbol"><col class="r2g"><col class="ai"><col class="tc"><col class="news"><col class="results"><col class="pm"><col class="oi"><col class="oichange"><col class="overlap"><col class="direction"><col class="score"></colgroup>
+    <thead><tr><th>Rank</th><th>Symbol</th><th>R2G / S7 · 5m</th><th>AI Daily</th><th>TC-MC Daily</th><th>News</th><th>Results</th><th>Pre-Market</th><th>OI Sentiment</th><th>OI Change</th><th>Overlap</th><th>Direction</th><th>Score</th></tr></thead>
+    <tbody>${body}</tbody>
+   </table>
+   <footer class="foot"><span>F&amp;O Tomorrow Focus · Adarsh Srivastava</span><span>Scanner bias is not an entry signal. Wait for completed 5-minute confirmation.</span></footer>
+  </main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));window.addEventListener('afterprint',()=>window.close());<\/script></body></html>`;
+  const win=window.open("","_blank");
+  if(!win){$("status").textContent="Allow pop-ups for this site to generate the formatted PDF.";return;}
+  win.document.open();win.document.write(report);win.document.close();
+  $("status").textContent=`Prepared a dedicated landscape report for ${rows.length} filtered stocks. Choose Save as PDF in the print dialog.`;
  }catch(e){$("status").textContent="Filtered PDF export error: "+e.message;console.error(e)}
 };
-window.addEventListener("afterprint",()=>document.body.classList.remove("filtered-print-mode"));
 
 $("exportFocus").onclick=()=>{
  try{
@@ -1313,7 +1588,7 @@ document.querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener("clic
   const key=th.dataset.sort;
   if(headerSort.key===key) headerSort.dir=headerSort.dir==="desc"?"asc":"desc";
   else {headerSort.key=key;headerSort.dir=key==="symbol"?"asc":"desc";}
-  masterMode="all"; renderConfluence();
+  renderConfluence();
 }));
 
 const REVIEW=[{"symbol":"COALINDIA","bias":"Bearish","ai_score":65,"pm_gap":-0.03,"pm_status":"Gap available","fut_close_pct":0.14,"fut_open_pct":0.01,"aligned":false,"tc":"TC","s7":"A+","oi_pct":14.5,"oi_type":"Long buildup"},{"symbol":"NTPC","bias":"Bearish","ai_score":80,"pm_gap":-0.69,"pm_status":"Gap available","fut_close_pct":-0.65,"fut_open_pct":-0.08,"aligned":true,"tc":"—","s7":"—","oi_pct":15.8,"oi_type":"Short buildup"},{"symbol":"DMART","bias":"Bearish","ai_score":65,"pm_gap":-0.43,"pm_status":"Gap available","fut_close_pct":-0.78,"fut_open_pct":0.2,"aligned":true,"tc":"S9","s7":"—","oi_pct":15.97,"oi_type":"Short buildup"},{"symbol":"COCHINSHIP","bias":"Bearish","ai_score":100,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-1.47,"fut_open_pct":-0.36,"aligned":true,"tc":"TC / S9","s7":"A+","oi_pct":8.15,"oi_type":"Short buildup"},{"symbol":"CONCOR","bias":"Bearish","ai_score":75,"pm_gap":0.62,"pm_status":"Gap available","fut_close_pct":-0.71,"fut_open_pct":0.35,"aligned":true,"tc":"MTC / TC","s7":"—","oi_pct":7.49,"oi_type":"Short buildup"},{"symbol":"ICICIGI","bias":"Bearish","ai_score":75,"pm_gap":-0.68,"pm_status":"Gap available","fut_close_pct":0.51,"fut_open_pct":0.91,"aligned":false,"tc":"TC / S9","s7":"BOB+","oi_pct":18.52,"oi_type":"Long buildup"},{"symbol":"ICICILIFE","bias":"Bearish","ai_score":75,"pm_gap":0.6,"pm_status":"Gap available","fut_close_pct":0.65,"fut_open_pct":-0.79,"aligned":false,"tc":"TC","s7":"A+","oi_pct":4.52,"oi_type":"Long buildup"},{"symbol":"INOXWIND","bias":"Bearish","ai_score":75,"pm_gap":-0.41,"pm_status":"Gap available","fut_close_pct":4.06,"fut_open_pct":0.12,"aligned":false,"tc":"TC","s7":"—","oi_pct":-13.25,"oi_type":"Short covering"},{"symbol":"JINDALSTEL","bias":"Bearish","ai_score":75,"pm_gap":-0.31,"pm_status":"Gap available","fut_close_pct":-0.65,"fut_open_pct":-0.75,"aligned":true,"tc":"S9","s7":"—","oi_pct":19.43,"oi_type":"Short buildup"},{"symbol":"RVNL","bias":"Bearish","ai_score":100,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":0.12,"fut_open_pct":0.65,"aligned":false,"tc":"TC / S9","s7":"BOB","oi_pct":0.25,"oi_type":"Long buildup"},{"symbol":"AMBER","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-1.03,"fut_open_pct":0.22,"aligned":true,"tc":"TC / S9","s7":"A++","oi_pct":6.23,"oi_type":"Short buildup"},{"symbol":"AUBANK","bias":"Bearish","ai_score":85,"pm_gap":-0.5,"pm_status":"Gap available","fut_close_pct":0.36,"fut_open_pct":-0.95,"aligned":false,"tc":"S9 / BRAHMOS","s7":"—","oi_pct":6.5,"oi_type":"Long buildup"},{"symbol":"BPCL","bias":"Bearish","ai_score":85,"pm_gap":0.15,"pm_status":"Gap available","fut_close_pct":-0.34,"fut_open_pct":0.19,"aligned":true,"tc":"S9","s7":"—","oi_pct":19.22,"oi_type":"Short buildup"},{"symbol":"BRITANNIA","bias":"Bearish","ai_score":85,"pm_gap":0.24,"pm_status":"Gap available","fut_close_pct":-1.14,"fut_open_pct":0.26,"aligned":true,"tc":"TC / S9","s7":"—","oi_pct":8.23,"oi_type":"Short buildup"},{"symbol":"CGPOWER","bias":"Bearish","ai_score":85,"pm_gap":0.32,"pm_status":"Gap available","fut_close_pct":-1.56,"fut_open_pct":0.58,"aligned":true,"tc":"—","s7":"A+","oi_pct":22.58,"oi_type":"Short buildup"},{"symbol":"HINDZINC","bias":"Bearish","ai_score":85,"pm_gap":0.35,"pm_status":"Gap available","fut_close_pct":0.72,"fut_open_pct":0.49,"aligned":false,"tc":"—","s7":"—","oi_pct":8.2,"oi_type":"Long buildup"},{"symbol":"IRFC","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":0.47,"fut_open_pct":0.0,"aligned":false,"tc":"TC / S9 / RARE S9","s7":"—","oi_pct":-0.57,"oi_type":"Short covering"},{"symbol":"KEI","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-1.44,"fut_open_pct":-0.66,"aligned":true,"tc":"S9","s7":"—","oi_pct":8.08,"oi_type":"Short buildup"},{"symbol":"LTF","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":2.66,"fut_open_pct":-0.16,"aligned":false,"tc":"TC","s7":"—","oi_pct":2.79,"oi_type":"Long buildup"},{"symbol":"MUTHOOTFIN","bias":"Bearish","ai_score":85,"pm_gap":0.45,"pm_status":"Gap available","fut_close_pct":0.77,"fut_open_pct":0.66,"aligned":false,"tc":"—","s7":"—","oi_pct":8.35,"oi_type":"Long buildup"},{"symbol":"NAM_INDIA","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":null,"fut_open_pct":null,"aligned":null,"tc":"—","s7":"—","oi_pct":null,"oi_type":"Unavailable"},{"symbol":"NBCC","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-0.47,"fut_open_pct":-0.69,"aligned":true,"tc":"S9","s7":"A+","oi_pct":5.14,"oi_type":"Short buildup"},{"symbol":"NESTLEIND","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-0.55,"fut_open_pct":0.15,"aligned":true,"tc":"S9","s7":"A+","oi_pct":20.11,"oi_type":"Short buildup"},{"symbol":"OIL","bias":"Bearish","ai_score":85,"pm_gap":-0.24,"pm_status":"Gap available","fut_close_pct":-0.41,"fut_open_pct":-0.01,"aligned":true,"tc":"—","s7":"—","oi_pct":8.86,"oi_type":"Short buildup"},{"symbol":"ONGC","bias":"Bearish","ai_score":85,"pm_gap":-0.22,"pm_status":"Gap available","fut_close_pct":-0.32,"fut_open_pct":0.12,"aligned":true,"tc":"—","s7":"A+","oi_pct":8.49,"oi_type":"Short buildup"},{"symbol":"POLYCAB","bias":"Bearish","ai_score":85,"pm_gap":0.14,"pm_status":"Gap available","fut_close_pct":-0.46,"fut_open_pct":0.08,"aligned":true,"tc":"TC","s7":"A+","oi_pct":13.27,"oi_type":"Short buildup"},{"symbol":"SAIL","bias":"Bearish","ai_score":85,"pm_gap":-0.07,"pm_status":"Gap available","fut_close_pct":-0.12,"fut_open_pct":-0.59,"aligned":true,"tc":"MTC / TC","s7":"—","oi_pct":23.78,"oi_type":"Short buildup"},{"symbol":"SHRIRAMFIN","bias":"Bearish","ai_score":85,"pm_gap":0.31,"pm_status":"Gap available","fut_close_pct":-0.17,"fut_open_pct":-0.26,"aligned":true,"tc":"MTC / TC / S9 / BRAHMOS","s7":"—","oi_pct":3.47,"oi_type":"Short buildup"},{"symbol":"TATAPOWER","bias":"Bearish","ai_score":85,"pm_gap":-0.03,"pm_status":"Gap available","fut_close_pct":-0.68,"fut_open_pct":-0.03,"aligned":true,"tc":"TC","s7":"—","oi_pct":12.06,"oi_type":"Short buildup"},{"symbol":"TATASTEEL","bias":"Bearish","ai_score":85,"pm_gap":null,"pm_status":"No % change reported","fut_close_pct":-0.75,"fut_open_pct":-0.01,"aligned":true,"tc":"TC","s7":"A+","oi_pct":10.26,"oi_type":"Short buildup"},{"symbol":"TMPV","bias":"Bearish","ai_score":85,"pm_gap":-0.43,"pm_status":"Gap available","fut_close_pct":-1.47,"fut_open_pct":0.14,"aligned":true,"tc":"TC","s7":"—","oi_pct":3.05,"oi_type":"Short buildup"},{"symbol":"TITAN","bias":"Bullish","ai_score":100,"pm_gap":-0.15,"pm_status":"Gap available","fut_close_pct":-0.95,"fut_open_pct":-0.25,"aligned":false,"tc":"S9","s7":"—","oi_pct":7.87,"oi_type":"Short buildup"},{"symbol":"BEL","bias":"Bullish","ai_score":85,"pm_gap":0.21,"pm_status":"Gap available","fut_close_pct":-2.26,"fut_open_pct":0.6,"aligned":false,"tc":"—","s7":"A+","oi_pct":23.72,"oi_type":"Short buildup"},{"symbol":"BHEL","bias":"Bullish","ai_score":85,"pm_gap":-0.44,"pm_status":"Gap available","fut_close_pct":0.02,"fut_open_pct":-0.08,"aligned":true,"tc":"—","s7":"—","oi_pct":18.2,"oi_type":"Mixed / flat"},{"symbol":"COFORGE","bias":"Bullish","ai_score":85,"pm_gap":-0.24,"pm_status":"Gap available","fut_close_pct":-4.3,"fut_open_pct":-0.44,"aligned":false,"tc":"TC / S9 / BRAHMOS","s7":"Ulta-Pulta","oi_pct":9.32,"oi_type":"Short buildup"},{"symbol":"EICHERMOT","bias":"Bullish","ai_score":85,"pm_gap":-0.05,"pm_status":"Gap available","fut_close_pct":-0.41,"fut_open_pct":0.35,"aligned":false,"tc":"TC / S9","s7":"A+","oi_pct":5.38,"oi_type":"Short buildup"},{"symbol":"HDFCBANK","bias":"Bullish","ai_score":85,"pm_gap":-0.29,"pm_status":"Gap available","fut_close_pct":-0.77,"fut_open_pct":-0.11,"aligned":false,"tc":"—","s7":"A+","oi_pct":7.59,"oi_type":"Short buildup"},{"symbol":"LT","bias":"Bullish","ai_score":85,"pm_gap":0.01,"pm_status":"Gap available","fut_close_pct":-1.31,"fut_open_pct":0.05,"aligned":false,"tc":"S9","s7":"—","oi_pct":15.38,"oi_type":"Short buildup"},{"symbol":"MANKIND","bias":"Bullish","ai_score":85,"pm_gap":0.4,"pm_status":"Gap available","fut_close_pct":-0.66,"fut_open_pct":0.29,"aligned":false,"tc":"TC","s7":"—","oi_pct":12.39,"oi_type":"Short buildup"},{"symbol":"MOTILALOFS","bias":"Bullish","ai_score":85,"pm_gap":-0.3,"pm_status":"Gap available","fut_close_pct":-1.08,"fut_open_pct":-0.2,"aligned":false,"tc":"TC / S9","s7":"—","oi_pct":2.78,"oi_type":"Short buildup"},{"symbol":"NYKAA","bias":"Bullish","ai_score":85,"pm_gap":0.05,"pm_status":"Gap available","fut_close_pct":-0.29,"fut_open_pct":0.68,"aligned":false,"tc":"TC","s7":"—","oi_pct":20.66,"oi_type":"Short buildup"},{"symbol":"PERSISTENT","bias":"Bullish","ai_score":85,"pm_gap":-0.09,"pm_status":"Gap available","fut_close_pct":-3.23,"fut_open_pct":0.16,"aligned":false,"tc":"TC","s7":"BOB","oi_pct":23.7,"oi_type":"Short buildup"},{"symbol":"SYRMA","bias":"Bullish","ai_score":85,"pm_gap":0.09,"pm_status":"Gap available","fut_close_pct":-1.06,"fut_open_pct":-1.48,"aligned":false,"tc":"—","s7":"—","oi_pct":1.24,"oi_type":"Short buildup"},{"symbol":"ETERNAL","bias":"Bullish","ai_score":75,"pm_gap":-0.12,"pm_status":"Gap available","fut_close_pct":-0.93,"fut_open_pct":-0.05,"aligned":false,"tc":"TC","s7":"A+","oi_pct":13.27,"oi_type":"Short buildup"},{"symbol":"KOTAKBANK","bias":"Bullish","ai_score":75,"pm_gap":-0.31,"pm_status":"Gap available","fut_close_pct":-0.3,"fut_open_pct":-0.16,"aligned":false,"tc":"—","s7":"A+","oi_pct":9.46,"oi_type":"Short buildup"},{"symbol":"INDUSINDBK","bias":"Bullish","ai_score":70,"pm_gap":0.37,"pm_status":"Gap available","fut_close_pct":2.48,"fut_open_pct":0.99,"aligned":true,"tc":"TC","s7":"—","oi_pct":13.49,"oi_type":"Long buildup"},{"symbol":"MARICO","bias":"Bullish","ai_score":70,"pm_gap":-0.43,"pm_status":"Gap available","fut_close_pct":-0.71,"fut_open_pct":-0.09,"aligned":false,"tc":"—","s7":"A+","oi_pct":13.74,"oi_type":"Short buildup"},{"symbol":"TECHM","bias":"Bullish","ai_score":70,"pm_gap":-0.44,"pm_status":"Gap available","fut_close_pct":-3.53,"fut_open_pct":-0.03,"aligned":false,"tc":"S9 / BRAHMOS","s7":"A+","oi_pct":10.35,"oi_type":"Short buildup"},{"symbol":"M&M","bias":"Bullish","ai_score":65,"pm_gap":-0.67,"pm_status":"Gap available","fut_close_pct":-0.89,"fut_open_pct":0.27,"aligned":false,"tc":"—","s7":"—","oi_pct":12.95,"oi_type":"Short buildup"}];
